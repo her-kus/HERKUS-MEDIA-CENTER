@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKMediacenter — Anda adalah yang anda fikirkan dan kami adalah partner terbaik</title>
+  <title>HKMediacenter — anda adalah yang anda fikirkan dan kami adalah partner terbaik</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='22' fill='%230F2342' stroke='%23E6EAF0' stroke-width='4'/%3E%3Crect x='12' y='12' width='72' height='72' rx='16' fill='none' stroke='%23F7DF8A' stroke-width='3' stroke-dasharray='6 4'/%3E%3Cpath d='M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z' fill='%23E6EAF0'/%3E%3Cpath d='M58 29H66V45L77 29H86L73 47L87 67H77L66 51V67H58V29Z' fill='%23E6EAF0'/%3E%3Cpolygon points='48,14 53,22 43,22' fill='%23F7DF8A'/%3E%3Crect x='42' y='75' width='12' height='4' rx='2' fill='%23F7DF8A'/%3E%3C/svg%3E" />
   <style>
     :root {
       --navy-950: #050c18;
@@ -16,8 +17,6 @@
       --yellow-100: #fff2c2;
       --line: rgba(230, 234, 240, 0.14);
       --line-gold: rgba(247, 223, 138, 0.42);
-      --ok: #34d399;
-      --dev: #f7df8a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,376 +33,92 @@
       min-height: 100vh;
     }
 
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      z-index: 70;
-      background: rgba(230, 234, 240, 0.06);
-    }
+    .no-copy { user-select: none; -webkit-user-select: none; }
 
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--yellow-300), var(--yellow-100));
-      transition: width 0.12s linear;
-    }
+    .progress-track { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 70; background: rgba(230, 234, 240, 0.06); }
+    .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--yellow-300), var(--yellow-100)); transition: width 0.12s linear; }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(16px);
-      background: rgba(5, 12, 24, 0.86);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--grey-100);
-    }
-
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(16px); background: rgba(5, 12, 24, 0.86); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1180px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--grey-100); }
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.15; }
     .brand-sub { font-size: 11px; color: var(--yellow-300); }
 
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .nav a {
-      text-decoration: none;
-      color: var(--grey-300);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 999px;
-      transition: 0.2s ease;
-    }
-
-    .nav a:hover, .nav a.active {
-      background: var(--yellow-300);
-      color: var(--navy-950);
-    }
-
-    .lang-btn {
-      border: 1px solid var(--line-gold);
-      background: rgba(247, 223, 138, 0.1);
-      color: var(--yellow-100);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
+    .nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav a { text-decoration: none; color: var(--grey-300); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 999px; transition: 0.2s ease; }
+    .nav a:hover, .nav a.active { background: var(--yellow-300); color: var(--navy-950); }
+    .lang-btn { border: 1px solid var(--line-gold); background: rgba(247, 223, 138, 0.1); color: var(--yellow-100); font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    .hero {
-      text-align: center;
-      padding: 64px 12px 42px;
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
+    .hero { text-align: center; padding: 64px 12px 42px; max-width: 880px; margin: 0 auto; }
     .logo-stage {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      border-radius: 32px;
-      border: 1px solid var(--line-gold);
-      background: radial-gradient(circle at 30% 25%, rgba(247, 223, 138, 0.16), rgba(8, 20, 39, 0.72));
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      margin-bottom: 24px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 14px; border-radius: 32px;
+      border: 1px solid var(--line-gold); background: radial-gradient(circle at 30% 25%, rgba(247, 223, 138, 0.16), rgba(8, 20, 39, 0.72));
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45); cursor: pointer; transition: transform 0.25s ease; margin-bottom: 24px;
     }
-
-    .logo-stage:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 28px 64px rgba(247, 223, 138, 0.16);
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .logo-stage:hover { transform: translateY(-4px) scale(1.02); }
+    .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     .btn-gold, .btn-outline, .btn-wa, .btn-sm {
-      text-decoration: none;
-      border: none;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      text-decoration: none; border: none; border-radius: 12px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: transform 0.15s ease;
     }
-
     .btn-gold, .btn-outline, .btn-wa { padding: 12px 19px; font-size: 13px; }
-    .btn-sm { padding: 8px 13px; font-size: 12px; border-radius: 10px; }
-
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 10px; }
     .btn-gold:hover, .btn-outline:hover, .btn-wa:hover, .btn-sm:hover { transform: translateY(-1px); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--yellow-100), var(--yellow-300));
-      color: var(--navy-950);
-    }
-
-    .btn-outline {
-      background: rgba(230, 234, 240, 0.08);
-      color: var(--grey-100);
-      border: 1px solid var(--line);
-    }
-
-    .btn-wa {
-      background: rgba(52, 211, 153, 0.15);
-      color: #a7f3d0;
-      border: 1px solid rgba(52, 211, 153, 0.42);
-    }
-
+    .btn-gold { background: linear-gradient(135deg, var(--yellow-100), var(--yellow-300)); color: var(--navy-950); }
+    .btn-outline { background: rgba(230, 234, 240, 0.08); color: var(--grey-100); border: 1px solid var(--line); }
+    .btn-wa { background: rgba(52, 211, 153, 0.15); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.42); }
     .disabled { opacity: 0.45; pointer-events: none; }
 
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    .trust-card {
-      padding: 18px;
-      border-radius: 16px;
-      background: rgba(15, 35, 66, 0.62);
-      border: 1px solid var(--line);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .trust-card:hover { transform: translateY(-2px); border-color: var(--line-gold); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 34px; }
+    .trust-card { padding: 18px; border-radius: 16px; background: rgba(15, 35, 66, 0.62); border: 1px solid var(--line); }
     .trust-k { font-size: 11px; color: var(--yellow-300); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .trust-v { font-size: 14px; font-weight: 700; margin-top: 4px; }
     .trust-d { font-size: 12px; color: var(--grey-300); margin-top: 4px; }
 
-    .switcher-box {
-      padding: 24px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(22, 50, 93, 0.72), rgba(8, 20, 39, 0.94));
-      border: 1px solid var(--line-gold);
-      margin-bottom: 34px;
-      scroll-margin-top: 86px;
-    }
-
-    .switcher-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .quick-search {
-      flex: 1;
-      min-width: 220px;
-      max-width: 360px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--navy-950);
-      color: var(--grey-100);
-      font-size: 12px;
-    }
-
-    .quick-search:focus { outline: none; border-color: var(--yellow-300); }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tab {
-      padding: 12px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: rgba(5, 12, 24, 0.65);
-      color: var(--grey-300);
-      text-align: left;
-      cursor: pointer;
-      transition: 0.18s ease;
-    }
-
-    .tab:hover { border-color: var(--line-gold); }
-
-    .tab.active {
-      border-color: var(--yellow-300);
-      background: rgba(247, 223, 138, 0.14);
-      color: var(--grey-100);
-    }
-
+    .switcher-box { padding: 24px; border-radius: 22px; background: linear-gradient(160deg, rgba(22, 50, 93, 0.72), rgba(8, 20, 39, 0.94)); border: 1px solid var(--line-gold); margin-bottom: 34px; scroll-margin-top: 86px; }
+    .switcher-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .quick-search { flex: 1; min-width: 220px; max-width: 360px; padding: 9px 13px; border-radius: 10px; border: 1px solid var(--line); background: var(--navy-950); color: var(--grey-100); font-size: 12px; }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .tab { padding: 12px; border-radius: 13px; border: 1px solid var(--line); background: rgba(5, 12, 24, 0.65); color: var(--grey-300); text-align: left; cursor: pointer; }
+    .tab.active { border-color: var(--yellow-300); background: rgba(247, 223, 138, 0.14); color: var(--grey-100); }
     .tab small { display: block; font-size: 10px; color: var(--yellow-300); font-weight: 700; }
     .tab strong { font-size: 13px; }
+    .spotlight { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 20px; border-radius: 16px; background: rgba(5, 12, 24, 0.72); border: 1px solid var(--line); }
 
-    .spotlight {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: rgba(5, 12, 24, 0.72);
-      border: 1px solid var(--line);
-    }
-
-    .sheet, .panel {
-      padding: 34px;
-      border-radius: 24px;
-      background: linear-gradient(165deg, rgba(15, 35, 66, 0.86), rgba(5, 12, 24, 0.97));
-      border: 1px solid var(--line);
-      margin-bottom: 28px;
-      scroll-margin-top: 86px;
-    }
-
+    .sheet, .panel { padding: 34px; border-radius: 24px; background: linear-gradient(165deg, rgba(15, 35, 66, 0.86), rgba(5, 12, 24, 0.97)); border: 1px solid var(--line); margin-bottom: 28px; scroll-margin-top: 86px; }
     .head { text-align: center; max-width: 740px; margin: 0 auto 24px; }
     .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow-300); font-weight: 700; }
     .head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-top: 6px; }
     .head p { color: var(--grey-300); font-size: 14px; margin-top: 6px; }
 
-    .pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-left: 8px;
-      vertical-align: middle;
-    }
-
+    .pill { display: inline-block; font-size: 10px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
     .pill-ok { background: rgba(52, 211, 153, 0.16); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.42); }
     .pill-dev { background: rgba(247, 223, 138, 0.16); color: var(--yellow-100); border: 1px solid var(--line-gold); }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
-
-    .box {
-      padding: 18px;
-      border-radius: 16px;
-      background: rgba(5, 12, 24, 0.65);
-      border: 1px solid var(--line);
-    }
-
+    .box { padding: 18px; border-radius: 16px; background: rgba(5, 12, 24, 0.65); border: 1px solid var(--line); }
     .box h4 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow-300); margin-bottom: 7px; }
     .box ul { padding-left: 18px; font-size: 13px; color: var(--grey-100); }
     .box li + li { margin-top: 5px; }
     .box p { font-size: 13px; }
-
     .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-    .preview {
-      display: none;
-      margin-top: 22px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--line-gold);
-      background: var(--navy-950);
-    }
-
+    /* Capture Gallery per Menu */
+    .preview { display: none; margin-top: 22px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-gold); background: var(--navy-950); }
     .preview.open { display: block; }
+    .preview-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: var(--navy-950); border-bottom: 1px solid var(--line); font-size: 12px; color: var(--grey-300); }
+    .menu-pills { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 16px 0; }
+    .menu-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(15, 35, 66, 0.65); color: var(--grey-300); font-size: 12px; font-weight: 700; cursor: pointer; }
+    .menu-pill.active { background: var(--yellow-300); color: var(--navy-950); border-color: var(--yellow-300); }
 
-    .preview-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 10px 16px;
-      background: var(--navy-950);
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--grey-300);
-    }
-
-    .capture-stage {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .capture-img {
-      width: 100%;
-      max-height: 540px;
-      object-fit: contain;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #040913;
-      cursor: zoom-in;
-      display: none;
-    }
-
+    .capture-stage { padding: 16px 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .capture-img { width: 100%; max-height: 540px; object-fit: contain; border-radius: 12px; border: 1px solid var(--line); background: #040913; cursor: zoom-in; display: none; }
     .capture-img.ready { display: block; }
-
-    .capture-placeholder {
-      width: 100%;
-      padding: 28px 20px;
-      border-radius: 12px;
-      border: 1px dashed var(--line-gold);
-      background: rgba(15, 35, 66, 0.35);
-      text-align: center;
-    }
-
+    .capture-placeholder { width: 100%; padding: 26px 20px; border-radius: 12px; border: 1px dashed var(--line-gold); background: rgba(15, 35, 66, 0.35); text-align: center; }
     .capture-placeholder.hidden { display: none; }
-
-    .capture-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      max-width: 680px;
-      margin: 14px auto 0;
-    }
-
-    .capture-kpi {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(5, 12, 24, 0.72);
-      border: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--grey-300);
-    }
-
-    .live-frame-wrap {
-      display: none;
-      width: 100%;
-      border-top: 1px solid var(--line);
-    }
-
-    .live-frame-wrap.open { display: block; }
-    .live-frame-wrap iframe { width: 100%; height: 560px; border: 0; background: #fff; display: block; }
 
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
     .step { padding: 16px; border-radius: 15px; background: rgba(5, 12, 24, 0.65); border: 1px solid var(--line); }
@@ -415,28 +130,10 @@
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
     .field label { font-size: 12px; font-weight: 700; color: var(--yellow-300); }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: var(--navy-950);
-      color: var(--grey-100);
-      font-family: inherit;
-      font-size: 13px;
-    }
+    .field input, .field select, .field textarea { width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--line); background: var(--navy-950); color: var(--grey-100); font-family: inherit; font-size: 13px; }
 
     .about-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
-    .about-tab {
-      padding: 8px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(5, 12, 24, 0.65);
-      color: var(--grey-300);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .about-tab { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(5, 12, 24, 0.65); color: var(--grey-300); font-size: 12px; font-weight: 700; cursor: pointer; }
     .about-tab.active { background: var(--yellow-300); color: var(--navy-950); border-color: var(--yellow-300); }
 
     .qa { display: flex; flex-direction: column; gap: 10px; }
@@ -445,48 +142,17 @@
     details.qa-item summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; }
     details.qa-item p { margin-top: 10px; font-size: 13px; color: var(--grey-300); }
 
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(2, 6, 14, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+    .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(2, 6, 14, 0.92); display: none; align-items: center; justify-content: center; padding: 20px; }
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 96vw; max-height: 88vh; border-radius: 14px; border: 1px solid var(--line-gold); }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 80;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: var(--navy-800);
-      border: 1px solid var(--yellow-300);
-      color: var(--yellow-100);
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: 0.2s ease;
-    }
+    .toast { position: fixed; bottom: 22px; right: 22px; z-index: 80; padding: 11px 16px; border-radius: 12px; background: var(--navy-800); border: 1px solid var(--yellow-300); color: var(--yellow-100); font-size: 12px; font-weight: 700; opacity: 0; transform: translateY(10px); pointer-events: none; transition: 0.2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
     footer { text-align: center; padding: 34px 16px 56px; font-size: 13px; color: var(--grey-300); }
 
-    @media (max-width: 920px) {
-      .trust-grid, .steps, .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 700px) {
-      .grid-2, .form, .trust-grid, .steps, .tabs, .capture-kpis { grid-template-columns: 1fr; }
-      .sheet, .panel { padding: 22px 18px; }
-    }
+    @media (max-width: 920px) { .trust-grid, .steps, .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .grid-2, .form, .trust-grid, .steps, .tabs { grid-template-columns: 1fr; } .sheet, .panel { padding: 22px 18px; } }
   </style>
 </head>
 <body>
@@ -508,7 +174,6 @@
           <div class="brand-sub">anda adalah yang anda fikirkan dan kami adalah partner terbaik</div>
         </div>
       </a>
-
       <nav class="nav" id="mainNav">
         <a href="#spotlight">Suite</a>
         <a href="#dash-ftth">FTTH</a>
@@ -523,10 +188,10 @@
     </div>
   </header>
 
-  <main id="top" class="container">
+  <main id="top" class="container no-copy">
     <section class="hero">
       <div class="logo-stage" id="heroLogoStage" title="Klik untuk ganti modul aktif di Suite">
-        <svg id="heroLogoSvg" width="128" height="128" viewBox="0 0 96 96" fill="none" aria-label="Logo HKMediacenter">
+        <svg width="128" height="128" viewBox="0 0 96 96" fill="none" aria-label="Logo HKMediacenter">
           <rect x="4" y="4" width="88" height="88" rx="24" fill="#0F2342" stroke="#E6EAF0" stroke-width="2.5"/>
           <rect x="12" y="12" width="72" height="72" rx="18" stroke="#F7DF8A" stroke-width="1.8" stroke-dasharray="6 4"/>
           <path d="M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z" fill="#E6EAF0"/>
@@ -535,7 +200,6 @@
           <rect x="42" y="75" width="12" height="3.5" rx="1.75" fill="#F7DF8A"/>
         </svg>
       </div>
-
       <div class="cta-row">
         <a class="btn-gold" href="#spotlight">Buka Suite Interaktif ↓</a>
         <a class="btn-outline" href="#request-custom">Request Aplikasi Custom</a>
@@ -546,26 +210,10 @@
     </section>
 
     <section class="trust-grid">
-      <div class="trust-card">
-        <div class="trust-k">Kendali Akses</div>
-        <div class="trust-v">Berbasis Akun Google</div>
-        <div class="trust-d">Hak akses tiap Web App tetap dikelola oleh pemilik sistem.</div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-k">Keandalan Sesi</div>
-        <div class="trust-v">Capture + Tab Baru</div>
-        <div class="trust-d">Menghindari halaman login terpotong di dalam pratinjau.</div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-k">Transparansi</div>
-        <div class="trust-v">Peruntukan &amp; SOP Jelas</div>
-        <div class="trust-d">Setiap lembar memuat fungsi, panduan pakai, dan status.</div>
-      </div>
-      <div class="trust-card">
-        <div class="trust-k">Pendampingan</div>
-        <div class="trust-v">Direct WA Escalation</div>
-        <div class="trust-d">Permintaan custom &amp; tanya modul langsung ke 08999695000.</div>
-      </div>
+      <div class="trust-card"><div class="trust-k">Kendali Akses</div><div class="trust-v">Izin Akun Google</div><div class="trust-d">Atur akses di Apps Script agar tautan tidak bisa dipakai sembarang orang.</div></div>
+      <div class="trust-card"><div class="trust-k">Pratinjau Menu</div><div class="trust-v">Galeri Capture</div><div class="trust-d">Menampilkan tangkapan layar tiap menu tanpa terkena halaman login.</div></div>
+      <div class="trust-card"><div class="trust-k">Jalur Buka</div><div class="trust-v">Launcher go.html</div><div class="trust-d">Tautan di portal lebih rapi sebelum dialihkan ke modul.</div></div>
+      <div class="trust-card"><div class="trust-k">Pendampingan</div><div class="trust-v">WA Admin 08999695000</div><div class="trust-d">Konsultasi, bantuan akses, dan request aplikasi custom langsung.</div></div>
     </section>
 
     <section class="switcher-box" id="spotlight">
@@ -585,56 +233,24 @@
         <h2>Request Aplikasi Custom</h2>
         <p id="customDesc">Alur pendampingan dari pemetaan kebutuhan hingga integrasi, langsung terhubung ke WA Admin <strong>08999695000</strong>.</p>
       </div>
-
       <div class="steps">
         <div class="step"><span>01 • Konsultasi</span><strong>Pemetaan Alur</strong><p>Menyelaraskan data, peran pengguna, dan target output.</p></div>
         <div class="step"><span>02 • Demo &amp; Pilot</span><strong>Uji Kasus Nyata</strong><p>Validasi alur kerja pada lingkup operasional terukur.</p></div>
         <div class="step"><span>03 • Integrasi</span><strong>Deploy &amp; Portal</strong><p>Menghubungkan Web App ke ekosistem HKMediacenter.</p></div>
         <div class="step"><span>04 • Managed Support</span><strong>Pendampingan</strong><p>Pemeliharaan berkala dan eskalasi cepat via WA.</p></div>
       </div>
-
       <form class="form" id="customForm">
-        <div class="field">
-          <label for="cName">Nama / Divisi</label>
-          <input id="cName" type="text" required placeholder="Contoh: Branch Manager / CS Lead" />
-        </div>
-        <div class="field">
-          <label for="cType">Jenis Aplikasi</label>
-          <select id="cType">
-            <option>Dashboard Monitoring &amp; Reporting</option>
-            <option>Sistem Kasir / POS &amp; Billing</option>
-            <option>Otomasi Google Apps Script &amp; Bot</option>
-            <option>Portal Web Terintegrasi</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cTime">Target Waktu</label>
-          <select id="cTime">
-            <option>Mendesak (1–2 Minggu)</option>
-            <option>Standar (3–4 Minggu)</option>
-            <option>Bertahap / Kuartalan</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cScope">Estimasi Pengguna</label>
-          <input id="cScope" type="text" placeholder="Contoh: 20 staf internal" />
-        </div>
-        <div class="field full">
-          <label for="cDesc">Ringkasan Kebutuhan</label>
-          <textarea id="cDesc" rows="4" required placeholder="Tuliskan sumber data, laporan utama, dan kebutuhan integrasi..."></textarea>
-        </div>
-        <div class="field full" style="align-items:center;">
-          <button class="btn-gold" type="submit">Kirim Request ke WA Admin (08999695000) ↗</button>
-        </div>
+        <div class="field"><label for="cName">Nama / Divisi</label><input id="cName" type="text" required placeholder="Contoh: Branch Manager / CS Lead" /></div>
+        <div class="field"><label for="cType">Jenis Aplikasi</label><select id="cType"><option>Dashboard Monitoring &amp; Reporting</option><option>Sistem Kasir / POS &amp; Billing</option><option>Otomasi Google Apps Script &amp; Bot</option><option>Portal Web Terintegrasi</option></select></div>
+        <div class="field"><label for="cTime">Target Waktu</label><select id="cTime"><option>Mendesak (1–2 Minggu)</option><option>Standar (3–4 Minggu)</option><option>Bertahap / Kuartalan</option></select></div>
+        <div class="field"><label for="cScope">Estimasi Pengguna</label><input id="cScope" type="text" placeholder="Contoh: 20 staf internal" /></div>
+        <div class="field full"><label for="cDesc">Ringkasan Kebutuhan</label><textarea id="cDesc" rows="4" required placeholder="Tuliskan sumber data, laporan utama, dan kebutuhan integrasi..."></textarea></div>
+        <div class="field full" style="align-items:center;"><button class="btn-gold" type="submit">Kirim Request ke WA Admin (08999695000) ↗</button></div>
       </form>
     </section>
 
     <section class="panel" id="tentang-kami">
-      <div class="head">
-        <div class="eyebrow">Governance &amp; Profile</div>
-        <h2>Tentang Kami</h2>
-        <p>Portofolio, syarat dan ketentuan, kerangka dasar hukum, serta kanal tanya langsung.</p>
-      </div>
+      <div class="head"><div class="eyebrow">Governance &amp; Profile</div><h2>Tentang Kami</h2><p>Portofolio, syarat dan ketentuan, kerangka dasar hukum, serta kanal tanya langsung.</p></div>
       <div class="about-tabs">
         <button class="about-tab active" type="button" data-k="portofolio">Portofolio</button>
         <button class="about-tab" type="button" data-k="sk">Syarat &amp; Ketentuan</button>
@@ -645,10 +261,7 @@
     </section>
 
     <section class="panel" id="qa">
-      <div class="head">
-        <div class="eyebrow">Knowledge Base</div>
-        <h2>Q&amp;A</h2>
-      </div>
+      <div class="head"><div class="eyebrow">Knowledge Base</div><h2>Q&amp;A</h2></div>
       <div class="qa" id="qaBox"></div>
     </section>
 
@@ -658,10 +271,7 @@
     </footer>
   </main>
 
-  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-    <img id="lightboxImg" alt="Capture Dashboard" />
-  </div>
-
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><img id="lightboxImg" alt="Capture Menu Dashboard" /></div>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -674,55 +284,62 @@
         code: "01 • FTTH",
         name: "FTTH",
         status: "LIVE",
-        capture: "assets/captures/ftth.png",
         summary: "Pemantauan infrastruktur FTTH, topologi jalur, dan pelaporan pekerjaan lapangan.",
         purpose: "Memantau status jaringan fiber optik, data topologi, serta progres teknis cabang.",
-        usage: ["Buka di tab baru jika sesi Google multi-akun memblokir embed.", "Gunakan akun resmi tim teknis."],
-        url: "https://script.google.com/macros/s/AKfycbx1CDJFxH-U_rhcQgPkZPUJVa0t9IYCDwgpL-TE07XGNTTyiHBGTOgWWEdgFIt5MbRHSg/exec"
+        usage: ["Klik Pratinjau Capture lalu pilih menu yang ingin dilihat.", "Gunakan Buka Tab Baru ↗ untuk masuk ke aplikasi."],
+        captures: [
+          { label: "Ringkasan", src: "assets/captures/ftth/overview.png" },
+          { label: "Topologi", src: "assets/captures/ftth/topologi.png" }
+        ]
       },
       {
         id: "cs-monitoring",
         code: "02 • CS",
         name: "CS MONITORING",
         status: "LIVE",
-        capture: "assets/captures/cs-monitoring.png",
         summary: "Kontrol tiket pelanggan, form teknisi, dan tindak lanjut dismantle.",
         purpose: "Menyatukan antrean layanan pelanggan, laporan teknisi, dan status penutupan tiket.",
-        usage: ["Pantau tiket aktif secara berkala.", "Sertakan nama dashboard saat melapor ke WA Admin."],
-        url: "https://script.google.com/macros/s/AKfycbxOJTWWEh97WANoj1rolowxGj9ly_fQO9IA853IXjxXIdZKfumQYbqPuvJ6b0Bfye-lvg/exec"
+        usage: ["Pilih tab capture untuk melihat tampilan tiket atau dismantle.", "Laporkan kendala ke WA Admin dengan nama menu."],
+        captures: [
+          { label: "Tiket CS", src: "assets/captures/cs-monitoring/tiket.png" },
+          { label: "Dismantle", src: "assets/captures/cs-monitoring/dismantle.png" }
+        ]
       },
       {
         id: "pos-yuk-reni",
         code: "03 • POS",
         name: "POS YUK RENI",
         status: "LIVE",
-        capture: "assets/captures/pos-yuk-reni.png",
         summary: "Pencatatan transaksi kasir, pembayaran pelanggan, dan rekap harian loket.",
         purpose: "Mendukung operasional loket kasir agar transaksi tercatat rapi dan mudah direkonsiliasi.",
-        usage: ["Disarankan buka di tab baru saat transaksi padat.", "Verifikasi nominal sebelum menyimpan."],
-        url: "https://script.google.com/macros/s/AKfycbyn3HZiJIHsV7E3Zy8XhZPTL2noUmr-bt3-LXmjcUIGUfOFShFdk4YRrnKcvAAmOwFI/exec"
+        usage: ["Cek tampilan kasir dan rekap lewat galeri capture.", "Buka di tab baru saat transaksi berlangsung."],
+        captures: [
+          { label: "Kasir Loket", src: "assets/captures/pos-yuk-reni/kasir.png" },
+          { label: "Rekap Harian", src: "assets/captures/pos-yuk-reni/rekap.png" }
+        ]
       },
       {
         id: "ftth-bagi-hasil",
         code: "04 • FINANCE",
         name: "FTTH BAGI HASIL",
         status: "LIVE",
-        capture: "assets/captures/ftth-bagi-hasil.png",
         summary: "Perhitungan skema bagi hasil FTTH, data master user, dan log aktivitas.",
         purpose: "Menyediakan transparansi rekap bagi hasil, otorisasi pengguna, dan jejak audit.",
-        usage: ["Gunakan saat tutup buku atau audit internal.", "Buka di tab baru untuk tampilan tabel penuh."],
-        url: "https://script.google.com/macros/s/AKfycbxTvwozu1um3vK-EQZAOmvstNjYnesnKyWR7qIdTFPrY1DQB2JQp0fhC_KCK3Ev79nYEg/exec"
+        usage: ["Tinjau skema dan log pada galeri capture.", "Gunakan akun resmi saat tutup buku."],
+        captures: [
+          { label: "Skema Bagi Hasil", src: "assets/captures/ftth-bagi-hasil/skema.png" },
+          { label: "Log Aktivitas", src: "assets/captures/ftth-bagi-hasil/log.png" }
+        ]
       },
       {
         id: "rhe-media-center",
         code: "05 • MEDIA",
         name: "RHE MEDIA CENTER",
         status: "DEV",
-        capture: "",
         summary: "Orkestrasi riset, produksi konten, persetujuan, dan publikasi digital.",
         purpose: "Disiapkan untuk otomasi alur kerja kreatif dan distribusi media.",
-        usage: ["Sedang dalam pengembangan; belum dibuka untuk harian.", "Gunakan Request Custom untuk kebutuhan khusus."],
-        url: ""
+        usage: ["Sedang dalam pengembangan.", "Ajukan kebutuhan lewat Request Aplikasi Custom."],
+        captures: []
       }
     ];
 
@@ -737,24 +354,24 @@
         { t: "Hak Akses", d: "Akses tiap Web App mengikuti pengaturan izin akun Google pemilik sistem." },
         { t: "Akurasi Data", d: "Validitas input transaksi, tiket, dan laporan berada pada unit operasional terkait." },
         { t: "Pembaruan Modul", d: "Penambahan fitur atau integrasi baru dijadwalkan melalui Request Custom." },
-        { t: "Fallback Sesi", d: "Bila iframe dibatasi browser, gunakan tombol Buka Tab Baru ↗." }
+        { t: "Perlindungan Dasar", d: "Klik kanan dinonaktifkan di portal; keamanan data tetap diatur lewat izin Google." }
       ],
       hukum: [
-        { t: "UU ITE", d: "Kerangka umum pemanfaatan sistem elektronik dan keamanan informasi (verifikasi kepatuhan internal)." },
+        { t: "UU ITE", d: "Kerangka umum pemanfaatan sistem elektronik dan keamanan informasi." },
         { t: "Pelindungan Data", d: "Prinsip pembatasan akses, kejelasan tujuan, dan keamanan data pengguna." },
         { t: "SOP Internal", d: "Aturan cabang, otorisasi keuangan, dan audit log berlaku bagi pengguna terdaftar." },
         { t: "Catatan Legal", d: "Ringkasan bersifat informatif; naskah final ditinjau tim hukum Anda." }
       ],
       tanya: [
         { t: "WA Admin Resmi", d: "08999695000 untuk konsultasi modul, akses, dan proyek custom." },
-        { t: "Format Cepat", d: "Cantumkan nama dashboard, akun Google, dan ringkasan kendala." }
+        { t: "Format Cepat", d: "Cantumkan nama dashboard, menu capture, dan ringkasan kendala." }
       ]
     };
 
     const QA = [
-      { q: "Mengapa memakai switcher di atas dan lembar detail di bawah?", a: "Switcher mempercepat perpindahan konteks seperti suites modern, sementara lembar detail menjaga dokumentasi peruntukan dan SOP tetap terbaca." },
-      { q: "Bagaimana cara menampilkan capture asli isi dashboard?", a: "Unggah tangkapan layar dashboard ke folder assets/captures/ di GitHub (ftth.png, cs-monitoring.png, pos-yuk-reni.png, ftth-bagi-hasil.png). Saat Pratinjau Di Sini diklik, gambar tersebut akan langsung muncul." },
-      { q: "Kapan RHE MEDIA CENTER aktif?", a: "Setelah deployment Web App selesai, URL-nya akan dihubungkan ke modul 05 tanpa mengubah struktur portal." }
+      { q: "Kenapa pratinjau memakai capture tiap menu?", a: "Agar saat tombol pratinjau diklik, yang terlihat adalah isi menu dashboard—bukan halaman login yang terpotong." },
+      { q: "Apakah kode benar-benar tidak bisa dicuri?", a: "Di web statis, blokir klik kanan hanya mencegah salin cepat. Kunci utamanya adalah membatasi izin akses di Google Apps Script." },
+      { q: "Bagaimana cara buka tab baru bekerja?", a: "Tombol mengarah ke go.html?m=... di domain Anda sebelum mengalihkan ke dashboard." }
     ];
 
     let activeMod = MODULES[0].id;
@@ -768,27 +385,23 @@
       window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
     }
 
-    function waLink(text) {
-      return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
-    }
+    function waLink(text) { return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`; }
+    function goLink(id) { return `go.html?m=${encodeURIComponent(id)}`; }
 
     function renderSpotlight() {
       const q = filterQuery.trim().toLowerCase();
-      const filtered = MODULES.filter(
-        m => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q) || m.summary.toLowerCase().includes(q)
-      );
+      const filtered = MODULES.filter(m => !q || m.name.toLowerCase().includes(q) || m.code.toLowerCase().includes(q) || m.summary.toLowerCase().includes(q));
       const list = filtered.length ? filtered : MODULES;
       if (!list.some(m => m.id === activeMod)) activeMod = list[0].id;
 
       document.getElementById("moduleTabs").innerHTML = list.map(m => `
         <button class="tab ${m.id === activeMod ? "active" : ""}" type="button" onclick="selectMod('${m.id}')">
-          <small>${m.code}</small>
-          <strong>${m.name}</strong>
+          <small>${m.code}</small><strong>${m.name}</strong>
         </button>
       `).join("");
 
       const m = MODULES.find(x => x.id === activeMod) || MODULES[0];
-      const live = m.status === "LIVE" && m.url;
+      const live = m.status === "LIVE";
       document.getElementById("spotlightPanel").innerHTML = `
         <div style="max-width:650px;">
           <div class="eyebrow">${m.code} • ${live ? "LIVE WEB APP" : "DALAM PENGEMBANGAN"}</div>
@@ -796,33 +409,28 @@
           <p style="font-size:13px;color:var(--grey-300);margin-top:4px;">${m.summary}</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          ${live ? `<a class="btn-gold btn-sm" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>` : ""}
-          <a class="btn-outline btn-sm" href="#dash-${m.id}">Detail &amp; SOP ↓</a>
+          ${live ? `<a class="btn-gold btn-sm" href="${goLink(m.id)}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>` : ""}
+          <a class="btn-outline btn-sm" href="#dash-${m.id}">Detail &amp; Capture ↓</a>
           <a class="btn-wa btn-sm" href="${waLink(`Halo Admin HKMediacenter (08999695000), saya butuh penjelasan dashboard *${m.name}*.`)}" target="_blank" rel="noopener noreferrer">Tanya WA ↗</a>
         </div>
       `;
     }
 
-    window.selectMod = function (id) {
-      activeMod = id;
-      renderSpotlight();
-    };
-
-    document.getElementById("quickSearch").addEventListener("input", e => {
-      filterQuery = e.target.value;
-      renderSpotlight();
-    });
-
+    window.selectMod = id => { activeMod = id; renderSpotlight(); };
+    document.getElementById("quickSearch").addEventListener("input", e => { filterQuery = e.target.value; renderSpotlight(); });
     document.getElementById("heroLogoStage").addEventListener("click", () => {
       const idx = MODULES.findIndex(m => m.id === activeMod);
-      const next = MODULES[(idx + 1) % MODULES.length];
-      activeMod = next.id;
+      activeMod = MODULES[(idx + 1) % MODULES.length].id;
       renderSpotlight();
-      showToast(`Spotlight: ${next.name}`);
+      showToast("Spotlight diperbarui");
     });
 
     document.getElementById("sheets").innerHTML = MODULES.map(m => {
-      const live = m.status === "LIVE" && m.url;
+      const live = m.status === "LIVE";
+      const pills = (m.captures || []).map((c, i) => `
+        <button class="menu-pill ${i === 0 ? "active" : ""}" type="button" onclick="pickCapture('${m.id}', ${i}, this)">${c.label}</button>
+      `).join("");
+
       return `
         <section class="sheet" id="dash-${m.id}">
           <div class="head">
@@ -838,9 +446,8 @@
             ${
               live
                 ? `
-                  <a class="btn-gold" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
-                  <button class="btn-outline" type="button" onclick="toggleCapture('${m.id}', this)">Pratinjau Capture</button>
-                  <button class="btn-outline" type="button" onclick="copyUrl('${m.url}', this)">Salin URL</button>
+                  <a class="btn-gold" href="${goLink(m.id)}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
+                  <button class="btn-outline" type="button" onclick="togglePreview('${m.id}', this)">Pratinjau Capture</button>
                 `
                 : `<span class="btn-gold disabled">Dalam Pengembangan</span>`
             }
@@ -849,31 +456,21 @@
           ${
             live
               ? `
-                <div class="preview" id="prev-${m.id}" data-capture="${m.capture}" data-url="${m.url}">
+                <div class="preview" id="prev-${m.id}">
                   <div class="preview-bar">
-                    <span>Pratinjau Capture: <strong>${m.name}</strong></span>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                      <button class="btn-sm btn-outline" type="button" onclick="openLightbox('${m.id}')">Perbesar Capture</button>
-                      <button class="btn-sm btn-outline" type="button" onclick="toggleLiveFrame('${m.id}', this)">Uji Live Iframe</button>
-                      <a href="${m.url}" target="_blank" rel="noopener noreferrer" style="color:var(--yellow-300);text-decoration:none;font-weight:700;">Buka Tab Baru ↗</a>
+                    <span>Galeri Menu Capture: <strong>${m.name}</strong></span>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                      <button class="btn-sm btn-outline" type="button" onclick="zoomActiveCapture('${m.id}')">Perbesar</button>
+                      <a href="${goLink(m.id)}" target="_blank" rel="noopener noreferrer" style="color:var(--yellow-300);text-decoration:none;font-weight:700;">Buka Tab Baru ↗</a>
                     </div>
                   </div>
+                  <div class="menu-pills" id="pills-${m.id}">${pills}</div>
                   <div class="capture-stage">
-                    <img class="capture-img" id="cap-img-${m.id}" alt="Capture ${m.name}" onclick="openLightbox('${m.id}')" />
-                    <div class="capture-placeholder" id="cap-ph-${m.id}">
-                      <div class="eyebrow">Capture Belum Diunggah</div>
-                      <p style="font-size:13px;color:var(--grey-300);margin-top:6px;">
-                        Unggah tangkapan layar isi dashboard ke <code>${m.capture}</code> agar halaman login tidak muncul saat pratinjau diklik.
-                      </p>
-                      <div class="capture-kpis">
-                        <div class="capture-kpi"><strong>Mode:</strong> Capture Statis</div>
-                        <div class="capture-kpi"><strong>Sesi:</strong> Bebas Blokir Login</div>
-                        <div class="capture-kpi"><strong>Akses:</strong> Tab Baru ↗</div>
-                      </div>
+                    <img class="capture-img" id="img-${m.id}" alt="Capture ${m.name}" onclick="zoomActiveCapture('${m.id}')" />
+                    <div class="capture-placeholder" id="ph-${m.id}">
+                      <div class="eyebrow">Capture Menu Belum Diunggah</div>
+                      <p id="ph-text-${m.id}" style="font-size:13px;color:var(--grey-300);margin-top:6px;"></p>
                     </div>
-                  </div>
-                  <div class="live-frame-wrap" id="live-wrap-${m.id}">
-                    <iframe id="ifr-${m.id}" title="Live Frame ${m.name}" loading="lazy"></iframe>
                   </div>
                 </div>
               `
@@ -883,77 +480,58 @@
       `;
     }).join("");
 
-    window.toggleCapture = function (id, btn) {
-      const box = document.getElementById(`prev-${id}`);
-      const img = document.getElementById(`cap-img-${id}`);
-      const ph = document.getElementById(`cap-ph-${id}`);
-      const open = box.classList.toggle("open");
+    function loadCapture(modId, index) {
+      const mod = MODULES.find(x => x.id === modId);
+      if (!mod || !mod.captures || !mod.captures[index]) return;
+      const item = mod.captures[index];
+      const img = document.getElementById(`img-${modId}`);
+      const ph = document.getElementById(`ph-${modId}`);
+      const phText = document.getElementById(`ph-text-${modId}`);
 
-      if (open && !img.dataset.loaded) {
-        const src = box.dataset.capture;
-        img.dataset.loaded = "1";
-        if (src) {
-          img.onload = () => {
-            img.classList.add("ready");
-            ph.classList.add("hidden");
-          };
-          img.onerror = () => {
-            img.classList.remove("ready");
-            ph.classList.remove("hidden");
-          };
-          img.src = src;
-        }
+      img.dataset.currentSrc = item.src;
+      img.onload = () => { img.classList.add("ready"); ph.classList.add("hidden"); };
+      img.onerror = () => {
+        img.classList.remove("ready");
+        ph.classList.remove("hidden");
+        phText.textContent = `Unggah gambar menu "${item.label}" ke ${item.src} di GitHub.`;
+      };
+      img.src = item.src;
+    }
+
+    window.togglePreview = (id, btn) => {
+      const box = document.getElementById(`prev-${id}`);
+      const open = box.classList.toggle("open");
+      if (open && !box.dataset.init) {
+        box.dataset.init = "1";
+        loadCapture(id, 0);
       }
       btn.textContent = open ? "Sembunyikan Capture" : "Pratinjau Capture";
     };
 
-    window.openLightbox = function (id) {
-      const img = document.getElementById(`cap-img-${id}`);
-      if (!img || !img.classList.contains("ready")) {
-        showToast("Belum ada file capture terunggah");
-        return;
-      }
+    window.pickCapture = (id, idx, btn) => {
+      document.querySelectorAll(`#pills-${id} .menu-pill`).forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      loadCapture(id, idx);
+    };
+
+    window.zoomActiveCapture = id => {
+      const img = document.getElementById(`img-${id}`);
+      if (!img || !img.classList.contains("ready")) { showToast("Belum ada gambar capture terunggah"); return; }
       document.getElementById("lightboxImg").src = img.src;
       document.getElementById("lightbox").classList.add("open");
     };
 
-    window.toggleLiveFrame = function (id, btn) {
-      const box = document.getElementById(`prev-${id}`);
-      const wrap = document.getElementById(`live-wrap-${id}`);
-      const ifr = document.getElementById(`ifr-${id}`);
-      const open = wrap.classList.toggle("open");
-      if (open && !ifr.getAttribute("src")) {
-        ifr.setAttribute("src", box.dataset.url);
-      }
-      btn.textContent = open ? "Tutup Live Iframe" : "Uji Live Iframe";
-    };
-
-    window.copyUrl = function (url, btn) {
-      navigator.clipboard?.writeText(url);
-      const prev = btn.textContent;
-      btn.textContent = "Tersalin";
-      showToast("URL Web App disalin");
-      setTimeout(() => (btn.textContent = prev), 1400);
-    };
-
-    function renderAbout(k) {
-      document.getElementById("aboutGrid").innerHTML = (ABOUT[k] || ABOUT.portofolio)
-        .map(x => `<div class="box"><h4>${x.t}</h4><p>${x.d}</p></div>`)
-        .join("");
-    }
-
-    document.querySelectorAll(".about-tab").forEach(b => {
-      b.addEventListener("click", () => {
-        document.querySelectorAll(".about-tab").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-        renderAbout(b.dataset.k);
+    document.getElementById("aboutGrid").innerHTML = ABOUT.portofolio.map(x => `<div class="box"><h4>${x.t}</h4><p>${x.d}</p></div>`).join("");
+    document.querySelectorAll(".about-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".about-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("aboutGrid").innerHTML = (ABOUT[btn.dataset.k] || ABOUT.portofolio)
+          .map(x => `<div class="box"><h4>${x.t}</h4><p>${x.d}</p></div>`).join("");
       });
     });
-    renderAbout("portofolio");
 
-    document.getElementById("qaBox").innerHTML = QA.map(
-      x => `<details class="qa-item"><summary>${x.q}</summary><p>${x.a}</p></details>`
-    ).join("");
+    document.getElementById("qaBox").innerHTML = QA.map(x => `<details class="qa-item"><summary>${x.q}</summary><p>${x.a}</p></details>`).join("");
 
     document.getElementById("customForm").addEventListener("submit", e => {
       e.preventDefault();
@@ -970,32 +548,28 @@
 
     document.getElementById("langToggle").addEventListener("click", () => {
       lang = lang === "ID" ? "EN" : "ID";
-      document.getElementById("customDesc").innerHTML =
-        lang === "ID"
-          ? 'Alur pendampingan dari pemetaan kebutuhan hingga integrasi, langsung terhubung ke WA Admin <strong>08999695000</strong>.'
-          : 'End-to-end delivery from workflow scoping to integration, routed straight to WA Admin <strong>08999695000</strong>.';
+      document.getElementById("customDesc").innerHTML = lang === "ID"
+        ? 'Alur pendampingan dari pemetaan kebutuhan hingga integrasi, langsung terhubung ke WA Admin <strong>08999695000</strong>.'
+        : 'End-to-end delivery from workflow scoping to integration, routed straight to WA Admin <strong>08999695000</strong>.';
       showToast(lang === "ID" ? "Bahasa: Indonesia" : "Language: English");
+    });
+
+    document.addEventListener("contextmenu", e => {
+      if (e.target.closest(".no-copy")) { e.preventDefault(); showToast("Salin cepat dinonaktifkan"); }
     });
 
     const navLinks = Array.from(document.querySelectorAll("#mainNav a[href^='#']"));
     const sections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-
     window.addEventListener("scroll", () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      document.getElementById("progressBar").style.width = `${pct}%`;
-
+      document.getElementById("progressBar").style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
       const pos = window.scrollY + 140;
-      let currentId = sections[0]?.id;
-      for (const sec of sections) {
-        if (sec.offsetTop <= pos) currentId = sec.id;
-      }
-      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
+      let cur = sections[0]?.id;
+      for (const s of sections) if (s.offsetTop <= pos) cur = s.id;
+      navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${cur}`));
     }, { passive: true });
 
     renderSpotlight();
   </script>
 </body>
 </html>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='22' fill='%230F2342' stroke='%23E6EAF0' stroke-width='4'/%3E%3Crect x='12' y='12' width='72' height='72' rx='16' fill='none' stroke='%23F7DF8A' stroke-width='3' stroke-dasharray='6 4'/%3E%3Cpath d='M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z' fill='%23E6EAF0'/%3E%3Cpath d='M58 29H66V45L77 29H86L73 47L87 67H77L66 51V67H58V29Z' fill='%23E6EAF0'/%3E%3Cpolygon points='48,14 53,22 43,22' fill='%23F7DF8A'/%3E%3Crect x='42' y='75' width='12' height='4' rx='2' fill='%23F7DF8A'/%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='22' fill='%230F2342' stroke='%23E6EAF0' stroke-width='4'/%3E%3Cpath d='M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z' fill='%23E6EAF0'/%3E%3Cpath d='M58 29H66V45L77 29H86L73 47L87 67H77L66 51V67H58V29Z' fill='%23E6EAF0'/%3E%3Cpolygon points='48,14 53,22 43,22' fill='%23F7DF8A'/%3E%3C/svg%3E" />
