@@ -6,15 +6,18 @@
   <title>HKMediacenter — Anda adalah yang anda pikirkan dan kami parner terbaikmu</title>
   <style>
     :root {
-      --navy-deep: #071224;
-      --navy-main: #0f2342;
-      --navy-card: #142c52;
-      --light-grey: #e6eaf0;
-      --grey-muted: #b6c0cf;
-      --light-yellow: #f7df8a;
-      --yellow-soft: #fff1bd;
-      --border-line: rgba(230, 234, 240, 0.16);
-      --border-accent: rgba(247, 223, 138, 0.45);
+      --navy-950: #050c18;
+      --navy-900: #081427;
+      --navy-800: #0f2342;
+      --navy-700: #16325d;
+      --grey-100: #e6eaf0;
+      --grey-300: #b8c2d1;
+      --yellow-300: #f7df8a;
+      --yellow-100: #fff2c2;
+      --line: rgba(230, 234, 240, 0.14);
+      --line-gold: rgba(247, 223, 138, 0.42);
+      --ok: #34d399;
+      --dev: #f7df8a;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,24 +26,26 @@
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(247, 223, 138, 0.14) 0%, transparent 44%),
-        radial-gradient(circle at 85% 30%, rgba(230, 234, 240, 0.06) 0%, transparent 38%),
-        linear-gradient(180deg, var(--navy-main) 0%, var(--navy-deep) 58%, #050c18 100%);
-      color: var(--light-grey);
+        radial-gradient(ellipse 80% 45% at 50% -5%, rgba(247, 223, 138, 0.16), transparent 62%),
+        radial-gradient(ellipse 55% 40% at 90% 22%, rgba(22, 50, 93, 0.55), transparent 65%),
+        linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 42%, var(--navy-950) 100%);
+      color: var(--grey-100);
       line-height: 1.65;
+      min-height: 100vh;
     }
 
-    .navbar {
+    /* Sticky Topbar */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(7, 18, 36, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-line);
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 12, 24, 0.84);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-inner {
-      max-width: 1140px;
+    .topbar-inner {
+      max-width: 1180px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -55,33 +60,22 @@
       align-items: center;
       gap: 11px;
       text-decoration: none;
-      color: var(--light-grey);
+      color: var(--grey-100);
     }
 
-    .brand-name {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--light-grey);
-      line-height: 1.15;
-    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.05em; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--yellow-300); }
 
-    .brand-tag {
-      font-size: 11px;
-      color: var(--light-yellow);
-      letter-spacing: 0.02em;
-    }
-
-    .nav-links {
+    .nav {
       display: flex;
+      align-items: center;
       gap: 4px;
       flex-wrap: wrap;
-      justify-content: center;
     }
 
-    .nav-links a {
+    .nav a {
       text-decoration: none;
-      color: var(--grey-muted);
+      color: var(--grey-300);
       font-size: 12px;
       font-weight: 600;
       padding: 7px 11px;
@@ -89,372 +83,296 @@
       transition: 0.2s ease;
     }
 
-    .nav-links a:hover {
-      color: var(--navy-deep);
-      background: var(--light-yellow);
+    .nav a:hover, .nav a.active {
+      background: var(--yellow-300);
+      color: var(--navy-950);
     }
 
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 20px;
+    .lang-btn {
+      border: 1px solid var(--line-gold);
+      background: rgba(247, 223, 138, 0.1);
+      color: var(--yellow-100);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 68px 16px 38px;
-      max-width: 840px;
+      padding: 72px 12px 44px;
+      max-width: 880px;
       margin: 0 auto;
     }
 
-    .hero-logo {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.48));
-    }
-
-    .tagline-pill {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: var(--light-yellow);
-      border: 1px solid var(--border-accent);
-      background: rgba(247, 223, 138, 0.1);
-      padding: 6px 16px;
+      gap: 8px;
+      padding: 6px 15px;
       border-radius: 999px;
+      border: 1px solid var(--line-gold);
+      background: rgba(247, 223, 138, 0.09);
+      color: var(--yellow-300);
+      font-size: 12px;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(28px, 5vw, 46px);
-      line-height: 1.15;
-      color: var(--light-grey);
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.1;
       font-weight: 800;
-      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
     }
 
-    .hero h1 span { color: var(--light-yellow); }
+    .hero h1 span { color: var(--yellow-300); }
 
     .hero p {
-      color: var(--grey-muted);
-      font-size: 15px;
-      margin-bottom: 24px;
+      color: var(--grey-300);
+      font-size: 16px;
+      max-width: 720px;
+      margin: 0 auto 26px;
     }
 
-    .hero-actions {
+    .cta-row {
       display: flex;
       gap: 10px;
       justify-content: center;
       flex-wrap: wrap;
     }
 
-    .btn-yellow, .btn-grey, .btn-wa {
+    .btn-gold, .btn-outline, .btn-wa, .btn-sm {
       text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 11px;
-      font-size: 13px;
+      border: none;
+      border-radius: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      border: none;
-      transition: transform 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
-    .btn-yellow:hover, .btn-grey:hover, .btn-wa:hover { transform: translateY(-1px); }
+    .btn-gold, .btn-outline, .btn-wa { padding: 12px 19px; font-size: 13px; }
+    .btn-sm { padding: 8px 13px; font-size: 12px; border-radius: 10px; }
 
-    .btn-yellow {
-      background: linear-gradient(135deg, var(--yellow-soft), var(--light-yellow));
-      color: var(--navy-deep);
+    .btn-gold:hover, .btn-outline:hover, .btn-wa:hover, .btn-sm:hover { transform: translateY(-1px); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--yellow-100), var(--yellow-300));
+      color: var(--navy-950);
     }
 
-    .btn-grey {
-      background: rgba(230, 234, 240, 0.1);
-      border: 1px solid var(--border-line);
-      color: var(--light-grey);
+    .btn-outline {
+      background: rgba(230, 234, 240, 0.08);
+      color: var(--grey-100);
+      border: 1px solid var(--line);
     }
 
     .btn-wa {
-      background: rgba(52, 211, 153, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.15);
       color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.42);
     }
 
-    .btn-disabled { opacity: 0.45; pointer-events: none; }
+    .disabled { opacity: 0.45; pointer-events: none; }
 
-    .overview-strip {
+    /* Trust Strip (inspired by enterprise governance sections) */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .trust-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(15, 35, 66, 0.62);
+      border: 1px solid var(--line);
+    }
+
+    .trust-k { font-size: 11px; color: var(--yellow-300); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .trust-v { font-size: 14px; font-weight: 700; margin-top: 4px; }
+    .trust-d { font-size: 12px; color: var(--grey-300); margin-top: 4px; }
+
+    /* Interactive Module Switcher */
+    .switcher-box {
+      padding: 24px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(22, 50, 93, 0.72), rgba(8, 20, 39, 0.94));
+      border: 1px solid var(--line-gold);
+      margin-bottom: 34px;
+    }
+
+    .tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
-      margin: 12px auto 46px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
-    .mini-card {
-      text-decoration: none;
-      color: var(--light-grey);
-      padding: 13px 11px;
-      border-radius: 14px;
-      background: rgba(20, 44, 82, 0.72);
-      border: 1px solid var(--border-line);
-      text-align: center;
-      transition: 0.2s ease;
+    .tab {
+      padding: 12px;
+      border-radius: 13px;
+      border: 1px solid var(--line);
+      background: rgba(5, 12, 24, 0.65);
+      color: var(--grey-300);
+      text-align: left;
+      cursor: pointer;
     }
 
-    .mini-card:hover {
-      border-color: var(--light-yellow);
-      background: rgba(247, 223, 138, 0.1);
+    .tab.active {
+      border-color: var(--yellow-300);
+      background: rgba(247, 223, 138, 0.14);
+      color: var(--grey-100);
     }
 
-    .mini-num {
-      font-size: 10px;
-      color: var(--light-yellow);
-      font-weight: 700;
-      letter-spacing: 0.14em;
+    .tab small { display: block; font-size: 10px; color: var(--yellow-300); font-weight: 700; }
+    .tab strong { font-size: 13px; }
+
+    .spotlight {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(5, 12, 24, 0.72);
+      border: 1px solid var(--line);
     }
 
-    .mini-name { font-size: 12px; font-weight: 700; margin-top: 3px; }
-
-    .sheet, .panel-section {
-      margin-bottom: 30px;
-      padding: 32px;
-      border-radius: 22px;
-      background: linear-gradient(160deg, rgba(20, 44, 82, 0.92), rgba(7, 18, 36, 0.98));
-      border: 1px solid var(--border-line);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.36);
-      scroll-margin-top: 84px;
+    /* Section Sheets */
+    .sheet, .panel {
+      padding: 34px;
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(15, 35, 66, 0.86), rgba(5, 12, 24, 0.97));
+      border: 1px solid var(--line);
+      margin-bottom: 28px;
+      scroll-margin-top: 86px;
     }
 
-    .sheet-head, .section-head {
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto 22px;
-    }
-
-    .step-badge {
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--light-yellow);
-      font-weight: 700;
-    }
+    .head { text-align: center; max-width: 740px; margin: 0 auto 24px; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--yellow-300); font-weight: 700; }
+    .head h2 { font-size: clamp(24px, 3.2vw, 34px); font-weight: 800; margin-top: 6px; }
+    .head p { color: var(--grey-300); font-size: 14px; margin-top: 6px; }
 
     .pill {
+      display: inline-block;
       font-size: 10px;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      font-weight: 700;
       margin-left: 8px;
+      vertical-align: middle;
     }
 
-    .pill-live {
-      color: #a7f3d0;
-      background: rgba(52, 211, 153, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+    .pill-ok { background: rgba(52, 211, 153, 0.16); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.42); }
+    .pill-dev { background: rgba(247, 223, 138, 0.16); color: var(--yellow-100); border: 1px solid var(--line-gold); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+
+    .box {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(5, 12, 24, 0.65);
+      border: 1px solid var(--line);
     }
 
-    .pill-dev {
-      color: var(--yellow-soft);
-      background: rgba(247, 223, 138, 0.14);
-      border: 1px solid var(--border-accent);
-    }
+    .box h4 { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--yellow-300); margin-bottom: 7px; }
+    .box ul { padding-left: 18px; font-size: 13px; color: var(--grey-100); }
+    .box li + li { margin-top: 5px; }
+    .box p { font-size: 13px; }
 
-    .sheet h2, .section-head h2 {
-      font-size: clamp(22px, 3vw, 30px);
-      color: var(--light-grey);
-      font-weight: 800;
-      margin-top: 6px;
-      margin-bottom: 6px;
-    }
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
-    .detail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .detail-box {
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(7, 18, 36, 0.62);
-      border: 1px solid var(--border-line);
-    }
-
-    .detail-box h4 {
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--light-yellow);
-      margin-bottom: 6px;
-    }
-
-    .detail-box ul { padding-left: 18px; font-size: 13px; }
-    .detail-box li + li { margin-top: 4px; }
-    .detail-box p { font-size: 13px; }
-
-    .sheet-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .preview-shell {
+    .preview {
       display: none;
-      margin-top: 20px;
+      margin-top: 22px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-accent);
-      background: var(--navy-deep);
+      border: 1px solid var(--line-gold);
     }
 
-    .preview-shell.open { display: block; }
-
+    .preview.open { display: block; }
     .preview-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 10px 16px;
-      background: rgba(5, 12, 24, 0.92);
-      border-bottom: 1px solid var(--border-line);
+      background: var(--navy-950);
       font-size: 12px;
-      color: var(--grey-muted);
+      color: var(--grey-300);
     }
+    .preview iframe { width: 100%; height: 590px; border: 0; background: #fff; display: block; }
 
-    .preview-shell iframe {
-      width: 100%;
-      height: 590px;
-      border: 0;
-      background: #ffffff;
-      display: block;
-    }
+    /* 4-Step Delivery Strip */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .step { padding: 16px; border-radius: 15px; background: rgba(5, 12, 24, 0.65); border: 1px solid var(--line); }
+    .step span { font-size: 11px; font-weight: 800; color: var(--yellow-300); }
+    .step strong { display: block; font-size: 14px; margin-top: 4px; }
+    .step p { font-size: 12px; color: var(--grey-300); margin-top: 4px; }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
+    /* Form */
+    .form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-
-    .field label {
-      font-size: 12px;
-      color: var(--light-yellow);
-      font-weight: 600;
-    }
-
+    .field label { font-size: 12px; font-weight: 700; color: var(--yellow-300); }
     .field input, .field select, .field textarea {
       width: 100%;
       padding: 11px 13px;
       border-radius: 11px;
-      border: 1px solid var(--border-line);
-      background: rgba(5, 12, 24, 0.85);
-      color: var(--light-grey);
+      border: 1px solid var(--line);
+      background: var(--navy-950);
+      color: var(--grey-100);
       font-family: inherit;
       font-size: 13px;
-      outline: none;
     }
 
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--light-yellow);
-    }
-
-    .tab-bar {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      padding: 9px 16px;
+    /* Tabs Tentang Kami */
+    .about-tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+    .about-tab {
+      padding: 8px 16px;
       border-radius: 999px;
-      border: 1px solid var(--border-line);
-      background: rgba(7, 18, 36, 0.65);
-      color: var(--grey-muted);
+      border: 1px solid var(--line);
+      background: rgba(5, 12, 24, 0.65);
+      color: var(--grey-300);
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
+    .about-tab.active { background: var(--yellow-300); color: var(--navy-950); border-color: var(--yellow-300); }
 
-    .tab-btn.active {
-      background: var(--light-yellow);
-      color: var(--navy-deep);
-      border-color: var(--light-yellow);
+    /* Q&A */
+    .qa { display: flex; flex-direction: column; gap: 10px; }
+    details.qa-item { padding: 14px 18px; border-radius: 14px; background: rgba(5, 12, 24, 0.65); border: 1px solid var(--line); }
+    details.qa-item[open] { border-color: var(--line-gold); }
+    details.qa-item summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; }
+    details.qa-item p { margin-top: 10px; font-size: 13px; color: var(--grey-300); }
+
+    footer { text-align: center; padding: 34px 16px 56px; font-size: 13px; color: var(--grey-300); }
+
+    @media (max-width: 920px) {
+      .trust-grid, .steps, .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .about-card {
-      padding: 18px;
-      border-radius: 15px;
-      background: rgba(7, 18, 36, 0.65);
-      border: 1px solid var(--border-line);
-    }
-
-    .about-card h4 {
-      color: var(--light-yellow);
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
-
-    .about-card p { font-size: 13px; color: var(--grey-muted); }
-
-    .qa-list { display: flex; flex-direction: column; gap: 10px; }
-
-    details.qa-item {
-      border: 1px solid var(--border-line);
-      border-radius: 14px;
-      background: rgba(7, 18, 36, 0.65);
-      padding: 14px 18px;
-    }
-
-    details.qa-item[open] { border-color: var(--border-accent); }
-
-    details.qa-item summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--light-grey);
-      list-style: none;
-    }
-
-    details.qa-item p {
-      margin-top: 10px;
-      font-size: 13px;
-      color: var(--grey-muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 34px 16px 56px;
-      color: var(--grey-muted);
-      font-size: 13px;
-    }
-
-    @media (max-width: 860px) {
-      .overview-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .detail-grid, .form-grid, .about-grid { grid-template-columns: 1fr; }
-      .sheet, .panel-section { padding: 22px 18px; }
+    @media (max-width: 700px) {
+      .grid-2, .form, .trust-grid, .steps, .tabs { grid-template-columns: 1fr; }
+      .sheet, .panel { padding: 22px 18px; }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
+  <header class="topbar">
+    <div class="topbar-inner">
       <a class="brand" href="#top">
-        <!-- Logo HKMediacenter (Light Grey, Blue Navy, Light Yellow) -->
         <svg width="38" height="38" viewBox="0 0 96 96" fill="none" aria-hidden="true">
           <rect x="4" y="4" width="88" height="88" rx="22" fill="#0F2342" stroke="#E6EAF0" stroke-width="2.5"/>
           <rect x="12" y="12" width="72" height="72" rx="16" stroke="#F7DF8A" stroke-width="1.8" stroke-dasharray="6 4"/>
@@ -464,306 +382,308 @@
           <rect x="42" y="75" width="12" height="3.5" rx="1.75" fill="#F7DF8A"/>
         </svg>
         <div>
-          <div class="brand-name">HKMediacenter</div>
-          <div class="brand-tag">Anda adalah yang anda pikirkan dan kami parner terbaikmu</div>
+          <div class="brand-title">HKMediacenter</div>
+          <div class="brand-sub">Anda adalah yang anda pikirkan dan kami parner terbaikmu</div>
         </div>
       </a>
-      <nav class="nav-links">
+
+      <nav class="nav" id="mainNav">
+        <a href="#spotlight">Suite</a>
         <a href="#dash-ftth">FTTH</a>
         <a href="#dash-cs-monitoring">CS</a>
         <a href="#dash-pos-yuk-reni">POS</a>
         <a href="#dash-ftth-bagi-hasil">Bagi Hasil</a>
-        <a href="#dash-rhe-media-center">Media Center</a>
         <a href="#request-custom">Request Custom</a>
         <a href="#tentang-kami">Tentang Kami</a>
         <a href="#qa">Q&amp;A</a>
+        <button class="lang-btn" id="langToggle" type="button">ID / EN</button>
       </nav>
     </div>
   </header>
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="hero-logo">
-        <svg width="96" height="96" viewBox="0 0 96 96" fill="none" aria-label="Logo HKMediacenter">
-          <rect x="4" y="4" width="88" height="88" rx="24" fill="#0F2342" stroke="#E6EAF0" stroke-width="2.5"/>
-          <rect x="12" y="12" width="72" height="72" rx="18" stroke="#F7DF8A" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <path d="M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z" fill="#E6EAF0"/>
-          <path d="M58 29H66V45L77 29H86L73 47L87 67H77L66 51V67H58V29Z" fill="#E6EAF0"/>
-          <polygon points="48,14 53,22 43,22" fill="#F7DF8A"/>
-          <rect x="42" y="75" width="12" height="3.5" rx="1.75" fill="#F7DF8A"/>
-        </svg>
-      </div>
-      <div class="tagline-pill">Anda adalah yang anda pikirkan dan kami parner terbaikmu</div>
-      <h1>HK<span>Mediacenter</span></h1>
-      <p>
-        Portal kendali terpusat untuk dashboard FTTH, CS Monitoring, POS Yuk Reni, FTTH Bagi Hasil, serta layanan pengembangan aplikasi custom terintegrasi WhatsApp Admin.
+      <div class="hero-badge">✦ HKMediacenter • Unified Operations Suite</div>
+      <h1><span>Anda adalah yang anda pikirkan</span> dan kami parner terbaikmu</h1>
+      <p id="heroDesc">
+        Arsitektur portal terpusat untuk jaringan FTTH, kontrol CS, kasir loket, skema bagi hasil, dan pengembangan aplikasi custom dengan eskalasi langsung ke WhatsApp Admin.
       </p>
-      <div class="hero-actions">
-        <a class="btn-yellow" href="#dash-ftth">Jelajahi Dashboard ↓</a>
-        <a class="btn-grey" href="#request-custom">Request Aplikasi Custom</a>
+      <div class="cta-row">
+        <a class="btn-gold" href="#spotlight">Buka Suite Interaktif ↓</a>
+        <a class="btn-outline" href="#request-custom">Request Aplikasi Custom</a>
         <a class="btn-wa" href="https://wa.me/628999695000?text=Halo%20Admin%20HKMediacenter%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer">
           WA Admin 08999695000 ↗
         </a>
       </div>
     </section>
 
-    <section class="overview-strip" id="overviewStrip"></section>
-    <div id="dashboardSheets"></div>
+    <section class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-k">Kendali Akses</div>
+        <div class="trust-v">Berbasis Akun Google</div>
+        <div class="trust-d">Hak akses tiap Web App tetap dikelola oleh pemilik sistem.</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-k">Keandalan Sesi</div>
+        <div class="trust-v">Tab Baru + Embed</div>
+        <div class="trust-d">Fallback tab baru mencegah blokir cookie multi-akun.</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-k">Transparansi</div>
+        <div class="trust-v">Peruntukan &amp; SOP Jelas</div>
+        <div class="trust-d">Setiap lembar memuat fungsi, panduan pakai, dan status.</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-k">Pendampingan</div>
+        <div class="trust-v">Direct WA Escalation</div>
+        <div class="trust-d">Permintaan custom &amp; tanya modul langsung ke 08999695000.</div>
+      </div>
+    </section>
 
-    <section class="panel-section" id="request-custom">
-      <div class="section-head">
-        <span class="step-badge">Custom Engineering</span>
+    <section class="switcher-box" id="spotlight">
+      <div class="tabs" id="moduleTabs"></div>
+      <div class="spotlight" id="spotlightPanel"></div>
+    </section>
+
+    <div id="sheets"></div>
+
+    <section class="panel" id="request-custom">
+      <div class="head">
+        <div class="eyebrow">4-Step Delivery Model</div>
         <h2>Request Aplikasi Custom</h2>
-        <p style="color:var(--grey-muted);font-size:14px;">
-          Isi spesifikasi aplikasi yang Anda butuhkan. Saat dikirim, ringkasan otomatis diarahkan ke WhatsApp Admin <strong>08999695000</strong>.
-        </p>
+        <p>Alur pendampingan dari pemetaan kebutuhan hingga integrasi, langsung terhubung ke WA Admin <strong>08999695000</strong>.</p>
       </div>
 
-      <form class="form-grid" id="customRequestForm">
+      <div class="steps">
+        <div class="step"><span>01 • Konsultasi</span><strong>Pemetaan Alur</strong><p>Menyelaraskan data, peran pengguna, dan target output.</p></div>
+        <div class="step"><span>02 • Demo &amp; Pilot</span><strong>Uji Kasus Nyata</strong><p>Validasi alur kerja pada lingkup operasional terukur.</p></div>
+        <div class="step"><span>03 • Integrasi</span><strong>Deploy &amp; Portal</strong><p>Menghubungkan Web App ke ekosistem HKMediacenter.</p></div>
+        <div class="step"><span>04 • Managed Support</span><strong>Pendampingan</strong><p>Pemeliharaan berkala dan eskalasi cepat via WA.</p></div>
+      </div>
+
+      <form class="form" id="customForm">
         <div class="field">
-          <label for="reqName">Nama / Divisi Pemohon</label>
-          <input id="reqName" type="text" required placeholder="Contoh: Branch Manager / Tim Operasional" />
+          <label for="cName">Nama / Divisi</label>
+          <input id="cName" type="text" required placeholder="Contoh: Branch Manager / CS Lead" />
         </div>
         <div class="field">
-          <label for="reqType">Kategori Aplikasi</label>
-          <select id="reqType">
-            <option value="Dashboard Monitoring & Reporting">Dashboard Monitoring &amp; Reporting</option>
-            <option value="Sistem Kasir / POS & Billing">Sistem Kasir / POS &amp; Billing</option>
-            <option value="Otomasi Google Apps Script & Bot">Otomasi Google Apps Script &amp; Bot</option>
-            <option value="Portal Web Terintegrasi">Portal Web Terintegrasi</option>
+          <label for="cType">Jenis Aplikasi</label>
+          <select id="cType">
+            <option>Dashboard Monitoring &amp; Reporting</option>
+            <option>Sistem Kasir / POS &amp; Billing</option>
+            <option>Otomasi Google Apps Script &amp; Bot</option>
+            <option>Portal Web Terintegrasi</option>
           </select>
         </div>
         <div class="field">
-          <label for="reqTimeline">Target Waktu</label>
-          <select id="reqTimeline">
-            <option value="Mendesak (1-2 Minggu)">Mendesak (1–2 Minggu)</option>
-            <option value="Normal (3-4 Minggu)">Normal (3–4 Minggu)</option>
-            <option value="Bertahap / Proyek Kuartalan">Bertahap / Proyek Kuartalan</option>
+          <label for="cTime">Target Waktu</label>
+          <select id="cTime">
+            <option>Mendesak (1–2 Minggu)</option>
+            <option>Standar (3–4 Minggu)</option>
+            <option>Bertahap / Kuartalan</option>
           </select>
         </div>
         <div class="field">
-          <label for="reqUsers">Perkiraan Pengguna</label>
-          <input id="reqUsers" type="text" placeholder="Contoh: 15 staf internal" />
+          <label for="cScope">Estimasi Pengguna</label>
+          <input id="cScope" type="text" placeholder="Contoh: 20 staf internal" />
         </div>
         <div class="field full">
-          <label for="reqDesc">Kebutuhan Fitur &amp; Alur Kerja</label>
-          <textarea id="reqDesc" rows="4" required placeholder="Jelaskan sumber data, peran pengguna, laporan yang dibutuhkan, dan integrasi..."></textarea>
+          <label for="cDesc">Ringkasan Kebutuhan</label>
+          <textarea id="cDesc" rows="4" required placeholder="Tuliskan sumber data, laporan utama, dan kebutuhan integrasi..."></textarea>
         </div>
-        <div class="field full" style="align-items:center;margin-top:4px;">
-          <button class="btn-yellow" type="submit">Kirim Request ke WA Admin (08999695000) ↗</button>
+        <div class="field full" style="align-items:center;">
+          <button class="btn-gold" type="submit">Kirim Request ke WA Admin (08999695000) ↗</button>
         </div>
       </form>
     </section>
 
-    <section class="panel-section" id="tentang-kami">
-      <div class="section-head">
-        <span class="step-badge">Profil &amp; Tata Kelola</span>
+    <section class="panel" id="tentang-kami">
+      <div class="head">
+        <div class="eyebrow">Governance &amp; Profile</div>
         <h2>Tentang Kami</h2>
-        <p style="color:var(--grey-muted);font-size:14px;">
-          Portofolio implementasi, syarat dan ketentuan layanan, kerangka dasar hukum, serta kanal tanya langsung.
-        </p>
+        <p>Portofolio, syarat dan ketentuan, kerangka dasar hukum, serta kanal tanya langsung.</p>
       </div>
-
-      <div class="tab-bar">
-        <button class="tab-btn active" type="button" data-tab="portofolio">Portofolio</button>
-        <button class="tab-btn" type="button" data-tab="sk">Syarat &amp; Ketentuan</button>
-        <button class="tab-btn" type="button" data-tab="hukum">Dasar Hukum</button>
-        <button class="tab-btn" type="button" data-tab="tanya">Tanya Kami</button>
+      <div class="about-tabs">
+        <button class="about-tab active" type="button" data-k="portofolio">Portofolio</button>
+        <button class="about-tab" type="button" data-k="sk">Syarat &amp; Ketentuan</button>
+        <button class="about-tab" type="button" data-k="hukum">Dasar Hukum</button>
+        <button class="about-tab" type="button" data-k="tanya">Tanya Kami</button>
       </div>
-
-      <div class="about-grid" id="aboutContent"></div>
+      <div class="grid-2" id="aboutGrid" style="margin-bottom:0;"></div>
     </section>
 
-    <section class="panel-section" id="qa">
-      <div class="section-head">
-        <span class="step-badge">Pusat Bantuan</span>
-        <h2>Q&amp;A (Pertanyaan Umum)</h2>
+    <section class="panel" id="qa">
+      <div class="head">
+        <div class="eyebrow">Knowledge Base</div>
+        <h2>Q&amp;A</h2>
       </div>
-      <div class="qa-list" id="qaList"></div>
+      <div class="qa" id="qaBox"></div>
     </section>
 
     <footer>
-      <div style="color:var(--light-yellow);font-weight:700;">HKMediacenter — Anda adalah yang anda pikirkan dan kami parner terbaikmu</div>
+      <div style="color:var(--yellow-300);font-weight:700;">HKMediacenter — Anda adalah yang anda pikirkan dan kami parner terbaikmu</div>
       <div>herkus.biz.id • WA Admin: <strong>08999695000</strong></div>
     </footer>
   </main>
 
   <script>
-    const WA_ADMIN = "628999695000";
+    const WA = "628999695000";
+    let lang = "ID";
 
-    const DASHBOARDS = [
+    const MODULES = [
       {
         id: "ftth",
-        step: "01 • Jaringan",
+        code: "01 • FTTH",
         name: "FTTH",
         status: "LIVE",
-        summary: "Pemantauan infrastruktur FTTH, topologi jalur, dan pelaporan lapangan.",
-        purpose: "Membantu tim teknis dan operasional memantau status jaringan fiber optik serta progres pekerjaan lapangan.",
-        usage: [
-          "Gunakan akun Google yang memiliki otorisasi saat membuka Web App.",
-          "Buka di tab baru jika sesi multi-akun memblokir tampilan iframe."
-        ],
+        summary: "Pemantauan infrastruktur FTTH, topologi jalur, dan pelaporan pekerjaan lapangan.",
+        purpose: "Memantau status jaringan fiber optik, data topologi, serta progres teknis cabang.",
+        usage: ["Buka di tab baru jika sesi Google multi-akun memblokir embed.", "Gunakan akun resmi tim teknis."],
         url: "https://script.google.com/macros/s/AKfycbx1CDJFxH-U_rhcQgPkZPUJVa0t9IYCDwgpL-TE07XGNTTyiHBGTOgWWEdgFIt5MbRHSg/exec"
       },
       {
         id: "cs-monitoring",
-        step: "02 • Layanan",
+        code: "02 • CS",
         name: "CS MONITORING",
         status: "LIVE",
-        summary: "Kontrol tiket layanan pelanggan, form teknisi, dan tindak lanjut dismantle.",
-        purpose: "Menyatukan antrean CS, koordinasi teknisi, dan pencatatan status layanan harian.",
-        usage: [
-          "Pantau tiket aktif secara berkala dan pastikan status penutupan akurat.",
-          "Laporkan kendala sinkronisasi ke WA Admin dengan menyebut nama dashboard."
-        ],
+        summary: "Kontrol tiket pelanggan, form teknisi, dan tindak lanjut dismantle.",
+        purpose: "Menyatukan antrean layanan pelanggan, laporan teknisi, dan status penutupan tiket.",
+        usage: ["Pantau tiket aktif secara berkala.", "Sertakan nama dashboard saat melapor ke WA Admin."],
         url: "https://script.google.com/macros/s/AKfycbxOJTWWEh97WANoj1rolowxGj9ly_fQO9IA853IXjxXIdZKfumQYbqPuvJ6b0Bfye-lvg/exec"
       },
       {
         id: "pos-yuk-reni",
-        step: "03 • Kasir",
+        code: "03 • POS",
         name: "POS YUK RENI",
         status: "LIVE",
-        summary: "Pencatatan transaksi kasir, pembayaran pelanggan, dan rekap loket.",
-        purpose: "Mendukung operasional loket kasir agar transaksi tercatat rapi dan mudah diaudit.",
-        usage: [
-          "Disarankan dibuka di tab baru saat transaksi padat.",
-          "Verifikasi nominal dan bukti bayar sebelum menyimpan."
-        ],
+        summary: "Pencatatan transaksi kasir, pembayaran pelanggan, dan rekap harian loket.",
+        purpose: "Mendukung operasional loket kasir agar transaksi tercatat rapi dan mudah direkonsiliasi.",
+        usage: ["Disarankan buka di tab baru saat transaksi padat.", "Verifikasi nominal sebelum menyimpan."],
         url: "https://script.google.com/macros/s/AKfycbyn3HZiJIHsV7E3Zy8XhZPTL2noUmr-bt3-LXmjcUIGUfOFShFdk4YRrnKcvAAmOwFI/exec"
       },
       {
         id: "ftth-bagi-hasil",
-        step: "04 • Keuangan",
+        code: "04 • FINANCE",
         name: "FTTH BAGI HASIL",
         status: "LIVE",
         summary: "Perhitungan skema bagi hasil FTTH, data master user, dan log aktivitas.",
-        purpose: "Menyediakan transparansi rekap bagi hasil, manajemen akses pengguna, dan audit log.",
-        usage: [
-          "Gunakan saat review periode dan tutup buku dengan akun berwenang.",
-          "Buka di tab baru untuk kenyamanan membaca tabel penuh."
-        ],
+        purpose: "Menyediakan transparansi rekap bagi hasil, otorisasi pengguna, dan jejak audit.",
+        usage: ["Gunakan saat tutup buku atau audit internal.", "Buka di tab baru untuk tampilan tabel penuh."],
         url: "https://script.google.com/macros/s/AKfycbxTvwozu1um3vK-EQZAOmvstNjYnesnKyWR7qIdTFPrY1DQB2JQp0fhC_KCK3Ev79nYEg/exec"
       },
       {
         id: "rhe-media-center",
-        step: "05 • Media & AI",
+        code: "05 • MEDIA",
         name: "RHE MEDIA CENTER",
         status: "DEV",
-        summary: "Pusat orkestrasi konten, riset, persetujuan, dan publikasi digital.",
+        summary: "Orkestrasi riset, produksi konten, persetujuan, dan publikasi digital.",
         purpose: "Disiapkan untuk otomasi alur kerja kreatif dan distribusi media.",
-        usage: [
-          "Sedang dalam tahap pengembangan; URL Web App akan diaktifkan menyusul.",
-          "Gunakan Request Aplikasi Custom atau WA Admin untuk kebutuhan khusus."
-        ],
+        usage: ["Sedang dalam pengembangan; belum dibuka untuk harian.", "Gunakan Request Custom untuk kebutuhan khusus."],
         url: ""
       }
     ];
 
-    const ABOUT_TABS = {
+    const ABOUT = {
       portofolio: [
-        { title: "ISP Operations Control Center", text: "Integrasi alur tiket CS, pelaporan teknisi, dan form dismantle berbasis Google Apps Script." },
-        { title: "FTTH Topology & Reporting", text: "Dashboard pemantauan jaringan FTTH dengan dukungan notifikasi operasional." },
-        { title: "POS & Revenue Share Suite", text: "Pencatatan kasir harian loket dan rekap skema bagi hasil beserta log aktivitas." },
-        { title: "Unified Portal Architecture", text: "Konsolidasi multi-aplikasi ke satu domain terpusat tanpa biaya hosting tambahan." }
+        { t: "ISP Operations Control Center", d: "Alur tiket CS, form teknisi, dan dismantle berbasis Google Apps Script." },
+        { t: "FTTH Topology & Reporting", d: "Pemantauan jalur fiber optik dan pelaporan lapangan terpusat." },
+        { t: "POS & Bagi Hasil Suite", d: "Rekap loket kasir, master user, dan log aktivitas operasional." },
+        { t: "Unified Portal Architecture", d: "Konsolidasi multi-aplikasi pada satu domain dengan biaya hosting minimal." }
       ],
       sk: [
-        { title: "Hak Akses & Kredensial", text: "Akses data pada masing-masing Web App mengikuti izin akun Google yang ditetapkan pengelola." },
-        { title: "Tanggung Jawab Data", text: "Akurasi input transaksi, tiket, dan laporan menjadi tanggung jawab unit operasional terkait." },
-        { title: "Pemeliharaan & Pembaruan", text: "Perubahan fitur atau modul baru dapat dijadwalkan melalui Request Aplikasi Custom." },
-        { title: "Ketersediaan Layanan", text: "Keandalan embed bergantung pada kebijakan sesi Google dan koneksi jaringan pengguna." }
+        { t: "Hak Akses", d: "Akses tiap Web App mengikuti pengaturan izin akun Google pemilik sistem." },
+        { t: "Akurasi Data", d: "Validitas input transaksi, tiket, dan laporan berada pada unit operasional terkait." },
+        { t: "Pembaruan Modul", d: "Penambahan fitur atau integrasi baru dijadwalkan melalui Request Custom." },
+        { t: "Fallback Sesi", d: "Bila iframe dibatasi browser, gunakan tombol Buka Tab Baru ↗." }
       ],
       hukum: [
-        { title: "UU ITE (Perubahan Terakhir)", text: "Kerangka umum penggunaan sistem elektronik, transaksi elektronik, dan keamanan informasi (verifikasi kepatuhan internal)." },
-        { title: "UU Pelindungan Data Pribadi", text: "Prinsip pembatasan akses, kejelasan tujuan pemrosesan, dan keamanan data pelanggan/pengguna." },
-        { title: "Kebijakan Internal Perusahaan", text: "SOP cabang, otorisasi keuangan, dan audit log berlaku mengikat bagi seluruh pengguna terdaftar." },
-        { title: "Catatan Legal", text: "Ringkasan ini bersifat informatif; naskah final disesuaikan dengan penelaahan tim hukum Anda." }
+        { t: "UU ITE", d: "Kerangka umum pemanfaatan sistem elektronik dan keamanan informasi (verifikasi kepatuhan internal)." },
+        { t: "Pelindungan Data", d: "Prinsip pembatasan akses, kejelasan tujuan, dan keamanan data pengguna." },
+        { t: "SOP Internal", d: "Aturan cabang, otorisasi keuangan, dan audit log berlaku bagi pengguna terdaftar." },
+        { t: "Catatan Legal", d: "Ringkasan bersifat informatif; naskah final ditinjau tim hukum Anda." }
       ],
       tanya: [
-        { title: "Kanal Resmi Admin", text: "Nomor WhatsApp Admin: 08999695000 untuk konsultasi akses, penjelasan modul, dan proyek custom." },
-        { title: "Format Laporan Cepat", text: "Sertakan nama dashboard, akun Google yang dipakai, dan tangkapan layar kendala jika ada." }
+        { t: "WA Admin Resmi", d: "08999695000 untuk konsultasi modul, akses, dan proyek custom." },
+        { t: "Format Cepat", d: "Cantumkan nama dashboard, akun Google, dan ringkasan kendala." }
       ]
     };
 
-    const QA_ITEMS = [
-      {
-        q: "Mengapa beberapa dashboard lebih stabil dibuka di Tab Baru?",
-        a: "Google Apps Script kadang membatasi sesi cookie di dalam iframe saat browser memakai banyak akun Google sekaligus. Tombol Buka Tab Baru ↗ berfungsi sebagai jalur utama yang paling stabil."
-      },
-      {
-        q: "Bagaimana cara mengajukan aplikasi custom melalui portal ini?",
-        a: "Scroll ke bagian Request Aplikasi Custom, lengkapi kategori, target waktu, dan kebutuhan fitur, lalu klik Kirim Request ke WA Admin (08999695000). Pesan akan otomatis tersusun."
-      },
-      {
-        q: "Apakah RHE MEDIA CENTER sudah bisa dipakai?",
-        a: "Belum. Modul tersebut berstatus Dalam Pengembangan dan akan dihubungkan ke URL Web App setelah deployment selesai."
-      },
-      {
-        q: "Apakah portal ini menyimpan password atau data sensitif di GitHub?",
-        a: "Tidak. Repositori publik hanya memuat antarmuka portal dan tautan Web App; kredensial serta data operasional tetap berada di lingkungan Google Workspace/Apps Script Anda."
-      }
+    const QA = [
+      { q: "Mengapa memakai switcher di atas dan lembar detail di bawah?", a: "Switcher mempercepat perpindahan konteks seperti suites modern, sementara lembar detail menjaga dokumentasi peruntukan dan SOP tetap terbaca." },
+      { q: "Bagaimana cara meminta aplikasi custom?", a: "Isi formulir Request Aplikasi Custom; pesan otomatis menyertakan kategori, target waktu, dan kebutuhan ke WA 08999695000." },
+      { q: "Kapan RHE MEDIA CENTER aktif?", a: "Setelah deployment Web App selesai, URL-nya akan dihubungkan ke modul 05 tanpa mengubah struktur portal." }
     ];
 
-    const overviewStrip = document.getElementById("overviewStrip");
-    const dashboardSheets = document.getElementById("dashboardSheets");
-    const aboutContent = document.getElementById("aboutContent");
-    const qaList = document.getElementById("qaList");
+    let activeMod = MODULES[0].id;
 
-    overviewStrip.innerHTML = DASHBOARDS.map(
-      (d, i) => `
-        <a class="mini-card" href="#dash-${d.id}">
-          <div class="mini-num">0${i + 1}</div>
-          <div class="mini-name">${d.name}</div>
-        </a>
-      `
-    ).join("");
+    function waLink(text) {
+      return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+    }
 
-    dashboardSheets.innerHTML = DASHBOARDS.map(d => {
-      const isLive = d.status === "LIVE" && d.url;
-      const waPrefill = encodeURIComponent(
-        `Halo Admin HKMediacenter (08999695000), saya butuh penjelasan detail dashboard *${d.name}*.`
-      );
+    function renderSpotlight() {
+      const tabs = document.getElementById("moduleTabs");
+      tabs.innerHTML = MODULES.map(m => `
+        <button class="tab ${m.id === activeMod ? "active" : ""}" type="button" onclick="selectMod('${m.id}')">
+          <small>${m.code}</small>
+          <strong>${m.name}</strong>
+        </button>
+      `).join("");
+
+      const m = MODULES.find(x => x.id === activeMod) || MODULES[0];
+      const live = m.status === "LIVE" && m.url;
+      document.getElementById("spotlightPanel").innerHTML = `
+        <div style="max-width:650px;">
+          <div class="eyebrow">${m.code} • ${live ? "LIVE WEB APP" : "DALAM PENGEMBANGAN"}</div>
+          <h3 style="font-size:21px;margin-top:3px;">${m.name}</h3>
+          <p style="font-size:13px;color:var(--grey-300);margin-top:4px;">${m.summary}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${live ? `<a class="btn-gold btn-sm" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>` : ""}
+          <a class="btn-outline btn-sm" href="#dash-${m.id}">Detail &amp; SOP ↓</a>
+          <a class="btn-wa btn-sm" href="${waLink(`Halo Admin HKMediacenter (08999695000), saya butuh penjelasan dashboard *${m.name}*.`)}" target="_blank" rel="noopener noreferrer">Tanya WA ↗</a>
+        </div>
+      `;
+    }
+
+    window.selectMod = function (id) {
+      activeMod = id;
+      renderSpotlight();
+    };
+
+    document.getElementById("sheets").innerHTML = MODULES.map(m => {
+      const live = m.status === "LIVE" && m.url;
       return `
-        <section class="sheet" id="dash-${d.id}">
-          <div class="sheet-head">
-            <div>
-              <span class="step-badge">${d.step}</span>
-              <span class="pill ${isLive ? "pill-live" : "pill-dev"}">${isLive ? "LIVE" : "DALAM PENGEMBANGAN"}</span>
-            </div>
-            <h2>${d.name}</h2>
-            <p style="color:var(--grey-muted);font-size:14px;">${d.summary}</p>
+        <section class="sheet" id="dash-${m.id}">
+          <div class="head">
+            <div class="eyebrow">${m.code}<span class="pill ${live ? "pill-ok" : "pill-dev"}">${live ? "LIVE" : "DEV"}</span></div>
+            <h2>${m.name}</h2>
+            <p>${m.summary}</p>
           </div>
-          <div class="detail-grid">
-            <div class="detail-box">
-              <h4>Peruntukan Dashboard</h4>
-              <p>${d.purpose}</p>
-            </div>
-            <div class="detail-box">
-              <h4>Panduan Penggunaan</h4>
-              <ul>${d.usage.map(u => `<li>${u}</li>`).join("")}</ul>
-            </div>
+          <div class="grid-2">
+            <div class="box"><h4>Peruntukan</h4><p>${m.purpose}</p></div>
+            <div class="box"><h4>Penggunaan</h4><ul>${m.usage.map(u => `<li>${u}</li>`).join("")}</ul></div>
           </div>
-          <div class="sheet-actions">
+          <div class="actions">
             ${
-              isLive
+              live
                 ? `
-                  <a class="btn-yellow" href="${d.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
-                  <button class="btn-grey" type="button" onclick="togglePreview('${d.id}', '${d.url}', this)">Pratinjau Di Sini</button>
+                  <a class="btn-gold" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
+                  <button class="btn-outline" type="button" onclick="toggleFrame('${m.id}', '${m.url}', this)">Pratinjau Di Sini</button>
+                  <button class="btn-outline" type="button" onclick="copyUrl('${m.url}', this)">Salin URL</button>
                 `
-                : `<span class="btn-yellow btn-disabled">Dalam Pengembangan</span>`
+                : `<span class="btn-gold disabled">Dalam Pengembangan</span>`
             }
-            <a class="btn-wa" href="https://wa.me/${WA_ADMIN}?text=${waPrefill}" target="_blank" rel="noopener noreferrer">
-              Tanya WA Admin ↗
-            </a>
+            <a class="btn-wa" href="${waLink(`Halo Admin HKMediacenter (08999695000), saya butuh penjelasan dashboard *${m.name}*.`)}" target="_blank" rel="noopener noreferrer">Tanya WA Admin ↗</a>
           </div>
           ${
-            isLive
+            live
               ? `
-                <div class="preview-shell" id="preview-${d.id}">
+                <div class="preview" id="prev-${m.id}">
                   <div class="preview-bar">
-                    <span>Pratinjau: <strong>${d.name}</strong></span>
-                    <a href="${d.url}" target="_blank" rel="noopener noreferrer" style="color:var(--light-yellow);text-decoration:none;font-weight:700;">Buka Tab Baru ↗</a>
+                    <span>Pratinjau: <strong>${m.name}</strong></span>
+                    <a href="${m.url}" target="_blank" rel="noopener noreferrer" style="color:var(--yellow-300);text-decoration:none;font-weight:700;">Buka Tab Baru ↗</a>
                   </div>
-                  <iframe id="frame-${d.id}" title="Pratinjau ${d.name}" loading="lazy"></iframe>
+                  <iframe id="ifr-${m.id}" title="Frame ${m.name}" loading="lazy"></iframe>
                 </div>
               `
               : ""
@@ -772,57 +692,62 @@
       `;
     }).join("");
 
-    window.togglePreview = function (id, url, btn) {
-      const shell = document.getElementById(`preview-${id}`);
-      const frame = document.getElementById(`frame-${id}`);
-      const open = shell.classList.toggle("open");
-      if (open && !frame.getAttribute("src")) frame.setAttribute("src", url);
+    window.toggleFrame = function (id, url, btn) {
+      const box = document.getElementById(`prev-${id}`);
+      const ifr = document.getElementById(`ifr-${id}`);
+      const open = box.classList.toggle("open");
+      if (open && !ifr.getAttribute("src")) ifr.setAttribute("src", url);
       btn.textContent = open ? "Sembunyikan Pratinjau" : "Pratinjau Di Sini";
     };
 
-    function renderAbout(key) {
-      aboutContent.innerHTML = (ABOUT_TABS[key] || ABOUT_TABS.portofolio)
-        .map(item => `<div class="about-card"><h4>${item.title}</h4><p>${item.text}</p></div>`)
+    window.copyUrl = function (url, btn) {
+      navigator.clipboard?.writeText(url);
+      const prev = btn.textContent;
+      btn.textContent = "Tersalin";
+      setTimeout(() => (btn.textContent = prev), 1400);
+    };
+
+    function renderAbout(k) {
+      document.getElementById("aboutGrid").innerHTML = (ABOUT[k] || ABOUT.portofolio)
+        .map(x => `<div class="box"><h4>${x.t}</h4><p>${x.d}</p></div>`)
         .join("");
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderAbout(btn.dataset.tab);
+    document.querySelectorAll(".about-tab").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".about-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderAbout(b.dataset.k);
       });
     });
     renderAbout("portofolio");
 
-    qaList.innerHTML = QA_ITEMS.map(
-      item => `
-        <details class="qa-item">
-          <summary>${item.q}</summary>
-          <p>${item.a}</p>
-        </details>
-      `
+    document.getElementById("qaBox").innerHTML = QA.map(
+      x => `<details class="qa-item"><summary>${x.q}</summary><p>${x.a}</p></details>`
     ).join("");
 
-    document.getElementById("customRequestForm").addEventListener("submit", e => {
+    document.getElementById("customForm").addEventListener("submit", e => {
       e.preventDefault();
-      const name = document.getElementById("reqName").value.trim();
-      const type = document.getElementById("reqType").value;
-      const timeline = document.getElementById("reqTimeline").value;
-      const users = document.getElementById("reqUsers").value.trim() || "Tidak disebutkan";
-      const desc = document.getElementById("reqDesc").value.trim();
-
-      const text = [
+      const msg = [
         "*REQUEST APLIKASI CUSTOM — HKMediacenter*",
-        `Pemohon: ${name}`,
-        `Kategori: ${type}`,
-        `Target Waktu: ${timeline}`,
-        `Perkiraan Pengguna: ${users}`,
-        `Kebutuhan: ${desc}`
+        `Nama/Divisi: ${document.getElementById("cName").value.trim()}`,
+        `Jenis: ${document.getElementById("cType").value}`,
+        `Target: ${document.getElementById("cTime").value}`,
+        `Pengguna: ${document.getElementById("cScope").value.trim() || "-"}`,
+        `Kebutuhan: ${document.getElementById("cDesc").value.trim()}`
       ].join("\n");
-
-      window.open(`https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      window.open(waLink(msg), "_blank", "noopener,noreferrer");
     });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ID" ? "EN" : "ID";
+      document.getElementById("heroDesc").textContent =
+        lang === "ID"
+          ? "Arsitektur portal terpusat untuk jaringan FTTH, kontrol CS, kasir loket, skema bagi hasil, dan pengembangan aplikasi custom dengan eskalasi langsung ke WhatsApp Admin."
+          : "Unified portal architecture for FTTH networks, CS operations, POS counters, revenue sharing, and custom apps with direct WhatsApp Admin escalation.";
+    });
+
+    renderSpotlight();
   </script>
 </body>
 </html>
