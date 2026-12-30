@@ -3,53 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Herkus Dashboard Portal</title>
+  <title>HERKUS PORTAL — Executive Operations Suite</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { display: flex; height: 100vh; overflow: hidden; background: #f4f6f9; }
+    :root {
+      --bg-obsidian: #070b14;
+      --bg-panel: #0e1626;
+      --bg-card: #131f35;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --gold: #d4af37;
+      --gold-soft: #f1dc98;
+      --text-main: #f4f6fb;
+      --text-muted: #9aa7bd;
+      --accent-emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #16233d 0%, var(--bg-obsidian) 55%);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
     .sidebar {
-      width: 240px; background: #0f172a; color: #f8fafc;
-      display: flex; flex-direction: column; padding: 20px 12px;
+      width: 290px;
+      background: linear-gradient(180deg, #0b1220 0%, #070b14 100%);
+      border-right: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      gap: 16px;
+      flex-shrink: 0;
     }
-    .brand { font-size: 18px; font-weight: 700; padding: 0 12px 20px; border-bottom: 1px solid #1e293b; margin-bottom: 16px; }
+
+    .brand {
+      padding: 14px;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--gold-soft);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-panel);
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
     .nav-btn {
-      background: transparent; border: none; color: #cbd5e1; text-align: left;
-      padding: 12px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-bottom: 4px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: 0.2s ease;
     }
-    .nav-btn:hover, .nav-btn.active { background: #2563eb; color: #fff; }
-    .main { flex: 1; display: flex; flex-direction: column; }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+      border-color: var(--gold);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-step {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .nav-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     .topbar {
-      height: 52px; background: #fff; border-bottom: 1px solid #e2e8f0;
-      display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-gold);
+      background: rgba(14, 22, 38, 0.85);
+      backdrop-filter: blur(10px);
     }
-    iframe { flex: 1; width: 100%; border: none; background: #fff; }
+
+    .topbar-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold-soft);
+    }
+
+    .topbar-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .btn-gold {
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #090d16;
+      font-weight: 700;
+      font-size: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .workspace {
+      flex: 1;
+      position: relative;
+      padding: 18px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .frame-wrap {
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-panel);
+      position: relative;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+
+    .fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      gap: 12px;
+      background: var(--bg-card);
+    }
+
+    .fallback.show { display: flex; }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; overflow: auto; }
+      .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--border-gold); }
+      .workspace { min-height: 72vh; }
+    }
   </style>
 </head>
 <body>
   <aside class="sidebar">
-    <div class="brand">HERKUS PORTAL</div>
-    <button class="nav-btn active" onclick="openDash('Overview', 'https://example.com', this)">Overview</button>
-    <button class="nav-btn" onclick="openDash('Sales & Billing', 'https://example.com', this)">Sales & Billing</button>
-    <button class="nav-btn" onclick="openDash('Monitoring Teknisi', 'https://example.com', this)">Monitoring Teknisi</button>
-    <button class="nav-btn" onclick="openDash('Recovery & Isolir', 'https://example.com', this)">Recovery & Isolir</button>
+    <div class="brand">
+      <div class="brand-tag">Executive Suite</div>
+      <div class="brand-title">HERKUS PORTAL</div>
+      <div class="brand-sub">herkus.biz.id • Zero-Cost Stack</div>
+    </div>
+
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="Cari modul dashboard..." />
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
   </aside>
 
   <main class="main">
-    <div class="topbar">
-      <span id="page-title">Overview</span>
-      <a id="ext-link" href="https://example.com" target="_blank" style="font-size:13px; color:#2563eb; text-decoration:none;">Buka tab baru ↗</a>
-    </div>
-    <iframe id="dash-frame" src="https://example.com"></iframe>
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="activeTitle">Memuat...</div>
+        <div class="topbar-desc" id="activeDesc"></div>
+      </div>
+      <div class="actions">
+        <span class="badge" id="activeSource">Apps Script Web App</span>
+        <a class="btn-gold" id="openNewTab" href="#" target="_blank" rel="noopener noreferrer">Buka tab baru ↗</a>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="frame-wrap">
+        <iframe id="dashFrame" title="Dashboard Frame"></iframe>
+        <div class="fallback" id="fallbackBox">
+          <h3 id="fallbackTitle">URL Web App Belum Dipasang</h3>
+          <p id="fallbackText" style="max-width: 540px; color: var(--text-muted); font-size: 14px;"></p>
+          <a class="btn-gold" id="fallbackLink" href="#" target="_blank" rel="noopener noreferrer">Buka di Tab Baru ↗</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
-    function openDash(title, url, el) {
-      document.getElementById('page-title').textContent = title;
-      document.getElementById('dash-frame').src = url;
-      document.getElementById('ext-link').href = url;
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      el.classList.add('active');
+    const DASHBOARDS = [
+      {
+        id: "cs",
+        step: "01 • Layanan & Tiket",
+        name: "CS Control Center",
+        meta: "ISP_Operations_Control_Center",
+        desc: "Kontrol operasional CS, form teknisi, dan dismantle (Apps Script).",
+        source: "kode dashboard cs.zip",
+        url: "REPLACE_WEBAPP_URL_CS"
+      },
+      {
+        id: "ftth",
+        step: "02 • Jaringan & Topologi",
+        name: "FTTH Operations",
+        meta: "kode ftth 29-12-26",
+        desc: "Monitoring FTTH, topologi jaringan, dan integrasi notifikasi.",
+        source: "KODE DASHBOARD FTTH.zip",
+        url: "REPLACE_WEBAPP_URL_FTTH"
+      },
+      {
+        id: "pos-reni",
+        step: "03 • Kasir & Loket",
+        name: "POS Reni",
+        meta: "kode db pos reni",
+        desc: "Database dan antarmuka kasir/POS cabang Reni.",
+        source: "kode db pos reni.zip",
+        url: "REPLACE_WEBAPP_URL_POS_RENI"
+      },
+      {
+        id: "purwodadi",
+        step: "04 • Cabang & Bagi Hasil",
+        name: "Purwodadi & Bagi Hasil",
+        meta: "FTTH_BAGI_HASIL_UPDATE",
+        desc: "Master user, log aktivitas, dan skema bagi hasil Purwodadi.",
+        source: "kode db purwodadi.zip",
+        url: "REPLACE_WEBAPP_URL_PURWODADI"
+      },
+      {
+        id: "media",
+        step: "05 • Konten & AI",
+        name: "RHe Media Center",
+        meta: "RHe_DIGITAL_MEDIA_CENTER",
+        desc: "Pipeline konten, riset, publikasi, dan orkestrasi agen.",
+        source: "RHe_DIGITAL_MEDIA_CENTER_BACKUP.zip",
+        url: "REPLACE_WEBAPP_URL_MEDIA"
+      }
+    ];
+
+    const navList = document.getElementById("navList");
+    const searchInput = document.getElementById("searchInput");
+    const activeTitle = document.getElementById("activeTitle");
+    const activeDesc = document.getElementById("activeDesc");
+    const activeSource = document.getElementById("activeSource");
+    const openNewTab = document.getElementById("openNewTab");
+    const dashFrame = document.getElementById("dashFrame");
+    const fallbackBox = document.getElementById("fallbackBox");
+    const fallbackTitle = document.getElementById("fallbackTitle");
+    const fallbackText = document.getElementById("fallbackText");
+    const fallbackLink = document.getElementById("fallbackLink");
+
+    let activeId = DASHBOARDS[0].id;
+
+    function isPlaceholderUrl(url) {
+      return !url || url.startsWith("REPLACE_WEBAPP_URL_") || !/^https?:\/\//i.test(url);
     }
+
+    function renderNav(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const items = DASHBOARDS.filter(
+        d => d.name.toLowerCase().includes(q) || d.meta.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q)
+      );
+
+      navList.innerHTML = "";
+      items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn" + (item.id === activeId ? " active" : "");
+        btn.innerHTML = `
+          <div class="nav-step">${item.step}</div>
+          <div class="nav-name">${item.name}</div>
+          <div class="nav-meta">${item.meta}</div>
+        `;
+        btn.addEventListener("click", () => selectDashboard(item.id));
+        navList.appendChild(btn);
+      });
+    }
+
+    function selectDashboard(id) {
+      const item = DASHBOARDS.find(d => d.id === id) || DASHBOARDS[0];
+      activeId = item.id;
+      renderNav(searchInput.value);
+
+      activeTitle.textContent = item.name;
+      activeDesc.textContent = item.desc;
+      activeSource.textContent = item.source;
+
+      if (isPlaceholderUrl(item.url)) {
+        dashFrame.removeAttribute("src");
+        openNewTab.href = "#";
+        fallbackLink.href = "#";
+        fallbackTitle.textContent = `${item.name} — Menunggu URL Web App`;
+        fallbackText.textContent = `Deploy proyek dari ${item.source} di Google Apps Script, lalu ganti "${item.url}" di index.html.`;
+        fallbackBox.classList.add("show");
+      } else {
+        fallbackBox.classList.remove("show");
+        openNewTab.href = item.url;
+        fallbackLink.href = item.url;
+        dashFrame.src = item.url;
+      }
+    }
+
+    searchInput.addEventListener("input", () => renderNav(searchInput.value));
+    selectDashboard(activeId);
   </script>
 </body>
 </html>
