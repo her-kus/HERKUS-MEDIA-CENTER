@@ -7,231 +7,170 @@
   <style>
     :root {
       --bg-obsidian: #060a12;
-      --bg-panel: #0c1424;
-      --bg-card: #111d33;
-      --border-gold: rgba(212, 175, 55, 0.32);
+      --bg-surface: #0b1322;
+      --bg-card: #101b30;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --gold: #d4af37;
       --gold-soft: #f5e2a3;
-      --text-main: #f5f7fc;
+      --text-main: #f4f6fb;
       --text-muted: #9aa8c0;
       --emerald: #10b981;
       --amber: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 85% 0%, rgba(212, 175, 55, 0.13) 0%, transparent 40%),
-        radial-gradient(circle at 15% 100%, rgba(30, 64, 124, 0.25) 0%, var(--bg-obsidian) 62%);
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 15% 40%, rgba(30, 64, 124, 0.20) 0%, transparent 45%),
+        var(--bg-obsidian);
       color: var(--text-main);
-      display: flex;
-      min-height: 100vh;
-      overflow: hidden;
+      line-height: 1.6;
     }
 
-    .sidebar {
-      width: 296px;
-      background: linear-gradient(180deg, #0a111e 0%, #060a12 100%);
-      border-right: 1px solid var(--border-gold);
+    /* Sticky Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 10, 18, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      flex-direction: column;
-      padding: 20px 15px;
-      gap: 14px;
-      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
-      padding: 15px;
-      border: 1px solid var(--border-gold);
-      border-radius: 15px;
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.02));
-    }
-
-    .brand-tag {
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-top: 4px;
-      color: var(--gold-soft);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: var(--bg-panel);
-      color: var(--text-main);
-      font-size: 13px;
-      outline: none;
-    }
-
-    .search-box input:focus { border-color: var(--gold); }
-
-    .nav-list {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      overflow-y: auto;
-      flex: 1;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold-soft);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 16px;
     }
 
-    .nav-btn {
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: rgba(255, 255, 255, 0.015);
-      color: var(--text-main);
-      cursor: pointer;
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-gold);
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.04));
+      display: grid;
+      place-items: center;
+      color: var(--gold-soft);
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 999px;
       transition: 0.2s ease;
     }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(212, 175, 55, 0.3);
+    .nav-links a:hover {
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.12);
     }
 
-    .nav-btn.active {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05));
-      border-color: var(--gold);
+    /* Main Container Centered */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .nav-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 72px 20px 44px;
+      max-width: 820px;
+      margin: 0 auto;
     }
 
-    .nav-step {
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--gold);
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .pill {
-      font-size: 9px;
-      padding: 2px 7px;
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      padding: 6px 14px;
       border-radius: 999px;
       font-weight: 700;
+      margin-bottom: 18px;
     }
 
-    .pill-live {
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .pill-dev {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.15);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .nav-name {
-      font-size: 14px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .nav-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      overflow-y: auto;
-    }
-
-    .center-wrap {
-      width: 100%;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 20px 24px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      flex: 1;
-    }
-
-    .hero-card {
-      border: 1px solid var(--border-gold);
-      border-radius: 18px;
-      background: linear-gradient(145deg, rgba(17, 29, 51, 0.94), rgba(10, 17, 30, 0.96));
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .dash-title {
-      font-size: 22px;
-      font-weight: 700;
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.15;
       color: var(--gold-soft);
+      font-weight: 800;
+      margin-bottom: 14px;
     }
 
-    .dash-sub {
-      font-size: 13px;
+    .hero p {
+      font-size: 16px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-bottom: 26px;
     }
 
-    .actions {
+    .hero-actions {
       display: flex;
-      gap: 10px;
+      gap: 12px;
+      justify-content: center;
       flex-wrap: wrap;
-      align-items: center;
     }
 
-    .btn-ghost, .btn-wa, .btn-gold {
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
+    /* Buttons */
+    .btn-gold, .btn-wa, .btn-ghost {
       text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 7px;
       border: none;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .btn-ghost {
-      border: 1px solid var(--border-gold);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--gold-soft);
+    .btn-gold:hover, .btn-wa:hover, .btn-ghost:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #070b14;
     }
 
     .btn-wa {
@@ -240,86 +179,214 @@
       color: #6ee7b7;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-      color: #070b14;
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
     }
 
-    .btn-gold.disabled {
+    .btn-disabled {
       opacity: 0.45;
       pointer-events: none;
     }
 
-    .info-grid {
+    /* Summary Grid */
+    .overview-strip {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px auto 52px;
     }
 
-    .info-box {
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 13px;
-      padding: 13px 15px;
-      background: rgba(6, 10, 18, 0.55);
+    .mini-card {
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: rgba(16, 27, 48, 0.72);
+      border: 1px solid var(--border-soft);
+      text-align: center;
+      transition: 0.2s ease;
     }
 
-    .info-label {
+    .mini-card:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .mini-num {
       font-size: 10px;
+      color: var(--gold);
+      font-weight: 700;
       letter-spacing: 0.14em;
+    }
+
+    .mini-name {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Individual Dashboard Sheet (Centered Editorial Section) */
+    .sheet {
+      margin-bottom: 34px;
+      padding: 32px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, rgba(16, 27, 48, 0.94), rgba(9, 15, 28, 0.98));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      scroll-margin-top: 86px;
+    }
+
+    .sheet-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .sheet-meta-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .step-badge {
+      font-size: 11px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
       font-weight: 700;
-      margin-bottom: 5px;
     }
 
-    .info-text {
+    .status-pill {
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .pill-live {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .pill-dev {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .sheet h2 {
+      font-size: clamp(22px, 3vw, 30px);
+      color: var(--gold-soft);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .sheet-summary {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .detail-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(6, 10, 18, 0.56);
+      border: 1px solid var(--border-soft);
+    }
+
+    .detail-box h4 {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .detail-box p, .detail-box ul {
       font-size: 13px;
       color: var(--text-main);
-      line-height: 1.55;
     }
 
-    .frame-wrap {
-      flex: 1;
-      min-height: 620px;
-      border-radius: 18px;
+    .detail-box ul {
+      padding-left: 18px;
+    }
+
+    .detail-box li + li {
+      margin-top: 4px;
+    }
+
+    .sheet-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* Collapsible Live Preview Frame */
+    .preview-shell {
+      display: none;
+      margin-top: 20px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border-gold);
-      background: var(--bg-panel);
-      position: relative;
+      background: var(--bg-surface);
     }
 
-    iframe {
+    .preview-shell.open {
+      display: block;
+    }
+
+    .preview-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(6, 10, 18, 0.9);
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .preview-shell iframe {
       width: 100%;
-      height: 100%;
-      min-height: 620px;
+      height: 600px;
       border: 0;
       background: #ffffff;
+      display: block;
     }
 
-    .status-card {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* Footer */
+    footer {
       text-align: center;
-      padding: 36px;
-      gap: 12px;
-      background: linear-gradient(180deg, rgba(17, 29, 51, 0.96), rgba(8, 13, 24, 0.98));
+      padding: 40px 20px 60px;
+      color: var(--text-muted);
+      font-size: 13px;
     }
 
-    .status-card.show { display: flex; }
-
+    /* WA Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 60;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -329,7 +396,7 @@
       max-width: 480px;
       background: var(--bg-card);
       border: 1px solid var(--border-gold);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 22px;
       display: flex;
       flex-direction: column;
@@ -355,87 +422,68 @@
       font-size: 13px;
     }
 
-    @media (max-width: 960px) {
-      body { flex-direction: column; overflow: auto; }
-      .sidebar { width: 100%; border-right: 0; border-bottom: 1px solid var(--border-gold); }
-      .info-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .overview-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .detail-grid { grid-template-columns: 1fr; }
+      .sheet { padding: 22px 18px; }
     }
   </style>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-tag">Executive Suite</div>
-      <div class="brand-title">HERKUS PORTAL</div>
-      <div class="brand-sub">herkus.biz.id • Control Center</div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">H</span>
+        <span>HERKUS PORTAL</span>
+      </a>
+      <nav class="nav-links" id="topNavLinks"></nav>
     </div>
+  </header>
 
-    <div class="search-box">
-      <input id="searchInput" type="search" placeholder="Cari dashboard..." />
-    </div>
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="eyebrow">herkus.biz.id • Executive Operations Suite</div>
+      <h1>Satu Portal Terpusat untuk Seluruh Dashboard Operasional</h1>
+      <p>
+        Dirancang rapi di tengah agar setiap tim dapat membaca peruntukan, panduan penggunaan, dan langsung membuka aplikasi Web App operasional maupun menghubungi admin tanpa bingung.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-gold" href="#dash-ftth">Lihat Daftar Dashboard ↓</a>
+        <button class="btn-wa" type="button" onclick="openWaModal('Umum / Portal HERKUS')">
+          Hubungi WA Admin (08999695000)
+        </button>
+      </div>
+    </section>
 
-    <nav class="nav-list" id="navList"></nav>
+    <section class="overview-strip" id="overviewStrip"></section>
 
-    <button class="btn-wa" id="sidebarWaBtn" type="button" style="width:100%;justify-content:center;">
-      Hubungi WA Admin (08999695000)
-    </button>
-  </aside>
+    <div id="dashboardSheets"></div>
 
-  <main class="main">
-    <div class="center-wrap">
-      <section class="hero-card">
-        <div class="hero-top">
-          <div>
-            <div class="dash-title" id="activeTitle">Memuat...</div>
-            <div class="dash-sub" id="activeMeta"></div>
-          </div>
-          <div class="actions">
-            <span class="pill pill-live" id="activeBadge">LIVE</span>
-            <button class="btn-ghost" id="reloadBtn" type="button">Muat Ulang</button>
-            <button class="btn-wa" id="topWaBtn" type="button">Tanya WA Admin</button>
-            <a class="btn-gold" id="openNewTab" href="#" target="_blank" rel="noopener noreferrer">Buka tab baru ↗</a>
-          </div>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-box">
-            <div class="info-label">Peruntukan Dashboard</div>
-            <div class="info-text" id="activePurpose"></div>
-          </div>
-          <div class="info-box">
-            <div class="info-label">Penggunaan & Cara Pakai</div>
-            <div class="info-text" id="activeUsage"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="frame-wrap">
-        <iframe id="dashFrame" title="Dashboard Frame"></iframe>
-        <div class="status-card" id="statusCard">
-          <h3 id="statusTitle" style="font-size:20px;color:var(--gold-soft);"></h3>
-          <p id="statusText" style="max-width:540px;color:var(--text-muted);font-size:14px;line-height:1.6;"></p>
-          <button class="btn-wa" id="statusWaBtn" type="button">Tanya Status ke WA Admin</button>
-        </div>
-      </section>
-    </div>
+    <footer>
+      <div style="color:var(--gold-soft);font-weight:700;margin-bottom:6px;">HERKUS PORTAL — herkus.biz.id</div>
+      <div>Butuh penjelasan lebih lanjut atau kendala akses? Gunakan tombol <strong>Tanya WA Admin (08999695000)</strong> pada masing-masing lembar dashboard.</div>
+    </footer>
   </main>
 
+  <!-- Modal WA Admin -->
   <div class="modal-backdrop" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 id="waModalTitle" style="font-size:17px;color:var(--gold-soft);">Kirim Pertanyaan ke WA Admin</h3>
-        <button class="btn-ghost" id="closeWaModal" type="button">Tutup</button>
+        <h3 id="waModalTitle" style="font-size:17px;color:var(--gold-soft);">Tanya Admin via WhatsApp</h3>
+        <button class="btn-ghost" type="button" onclick="closeWaModal()" style="padding:6px 10px;font-size:11px;">Tutup</button>
       </div>
-      <div style="font-size:12px;color:var(--text-muted);">Tujuan: <strong>08999695000</strong> • Dashboard: <strong id="waDashName">-</strong></div>
+      <div style="font-size:12px;color:var(--text-muted);">
+        Tujuan: <strong>08999695000</strong> • Dashboard: <strong id="waDashName">-</strong>
+      </div>
       <label>
         Nama / Divisi Anda
-        <input id="waSender" type="text" placeholder="Contoh: CS / Teknisi / Branch Manager" />
+        <input id="waSender" type="text" placeholder="Contoh: Tim CS / Teknisi / Branch Manager" />
       </label>
       <label>
-        Pertanyaan / Kendala
-        <textarea id="waMessage" rows="4" placeholder="Tuliskan pertanyaan terkait dashboard yang sedang dibuka..."></textarea>
+        Pertanyaan Tambahan
+        <textarea id="waMessage" rows="3" placeholder="Saya butuh penjelasan dashboard ini / ada kendala di bagian..."></textarea>
       </label>
-      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
+      <div style="display:flex;justify-content:flex-end;">
         <button class="btn-wa" id="sendWaBtn" type="button">Kirim ke WhatsApp ↗</button>
       </div>
     </div>
@@ -449,181 +497,208 @@
         id: "ftth",
         step: "01 • Jaringan",
         name: "FTTH",
-        meta: "Monitoring Jaringan, Topologi & Pelaporan Lapangan",
-        purpose: "Memantau infrastruktur fiber optik, data topologi, dan progres pekerjaan teknis FTTH.",
-        usage: "Pilih modul untuk cek status jalur/tiket; bila sesi Google terblokir di iframe, klik Buka tab baru ↗.",
         status: "LIVE",
+        summary: "Pusat pemantauan infrastruktur jaringan Fiber To The Home (FTTH), topologi, dan pelaporan pekerjaan lapangan.",
+        purpose: "Digunakan oleh tim teknis dan operasional jaringan untuk memantau data topologi, progres pemasangan, dan laporan kondisi jalur FTTH secara terstruktur.",
+        usage: [
+          "Klik Buka Dashboard untuk masuk dengan akun Google yang memiliki izin akses.",
+          "Gunakan menu pratinjau jika ingin melihat cepat tanpa meninggalkan portal.",
+          "Apabila sesi Google tidak muncul di pratinjau, gunakan tombol Buka Tab Baru ↗."
+        ],
         url: "https://script.google.com/macros/s/AKfycbx1CDJFxH-U_rhcQgPkZPUJVa0t9IYCDwgpL-TE07XGNTTyiHBGTOgWWEdgFIt5MbRHSg/exec"
       },
       {
         id: "cs-monitoring",
         step: "02 • Layanan",
         name: "CS MONITORING",
-        meta: "Kontrol Tiket, Form Teknisi & Dismantle",
-        purpose: "Mengelola antrean layanan pelanggan, koordinasi tiket teknisi, dan proses dismantle.",
-        usage: "Gunakan untuk rekap harian CS dan tindak lanjut laporan; gunakan Tanya WA Admin jika ada kendala akses.",
         status: "LIVE",
+        summary: "Dashboard kontrol operasional Customer Service untuk tiket pelanggan, koordinasi teknisi, dan proses dismantle.",
+        purpose: "Memusatkan aktivitas layanan pelanggan, pelacakan status tiket harian, form teknisi, serta tindak lanjut laporan gangguan maupun pemutusan.",
+        usage: [
+          "Gunakan selama jam kerja CS untuk memantau antrean dan pembaruan status tiket.",
+          "Pastikan input form teknisi dan dismantle sesuai standar operasional.",
+          "Jika ada kendala tampilan atau data tidak sinkron, klik Tanya WA Admin."
+        ],
         url: "https://script.google.com/macros/s/AKfycbxOJTWWEh97WANoj1rolowxGj9ly_fQO9IA853IXjxXIdZKfumQYbqPuvJ6b0Bfye-lvg/exec"
       },
       {
         id: "pos-yuk-reni",
         step: "03 • Kasir",
         name: "POS YUK RENI",
-        meta: "Point of Sale, Pembayaran & Rekap Loket",
-        purpose: "Mencatat transaksi kasir, pembayaran pelanggan, dan rekapitulasi kas harian loket.",
-        usage: "Buka saat jam operasional kasir untuk input/cek transaksi; pastikan akun Google yang login sesuai hak akses.",
         status: "LIVE",
+        summary: "Sistem Point of Sale (POS) untuk pencatatan transaksi kasir, pembayaran pelanggan, dan rekap harian loket.",
+        purpose: "Mempermudah tim loket/kasir mencatat setiap transaksi pembayaran dengan cepat, rapi, dan terdokumentasi langsung ke database.",
+        usage: [
+          "Buka di tab baru saat jam sibuk kasir agar navigasi lebih lega dan stabil.",
+          "Periksa kembali nominal dan keterangan sebelum menyimpan transaksi.",
+          "Tutup hari dengan mencocokkan rekap kas harian."
+        ],
         url: "https://script.google.com/macros/s/AKfycbyn3HZiJIHsV7E3Zy8XhZPTL2noUmr-bt3-LXmjcUIGUfOFShFdk4YRrnKcvAAmOwFI/exec"
       },
       {
         id: "ftth-bagi-hasil",
         step: "04 • Keuangan",
         name: "FTTH BAGI HASIL",
-        meta: "Skema Bagi Hasil, Master User & Log Aktivitas",
-        purpose: "Menyusun dan meninjau perhitungan bagi hasil FTTH, data master pengguna, serta jejak aktivitas.",
-        usage: "Gunakan untuk verifikasi periode tutup buku dan audit log; disarankan buka di tab baru saat ekspor/review detail.",
         status: "LIVE",
+        summary: "Modul pengelolaan skema bagi hasil FTTH, data master pengguna, dan pencatatan log aktivitas.",
+        purpose: "Mendukung transparansi perhitungan bagi hasil operasional cabang, manajemen user, serta jejak audit aktivitas pengguna.",
+        usage: [
+          "Disarankan membuka di tab baru saat melakukan tinjauan laporan atau tutup buku.",
+          "Gunakan akun resmi yang sudah terdaftar di master user.",
+          "Hubungi admin jika memerlukan penyesuaian hak akses."
+        ],
         url: "https://script.google.com/macros/s/AKfycbxTvwozu1um3vK-EQZAOmvstNjYnesnKyWR7qIdTFPrY1DQB2JQp0fhC_KCK3Ev79nYEg/exec"
       },
       {
         id: "rhe-media-center",
         step: "05 • Media & AI",
         name: "RHE MEDIA CENTER",
-        meta: "Dalam Pengembangan",
-        purpose: "Pusat perencanaan konten, publikasi, dan orkestrasi agen digital.",
-        usage: "Belum aktif untuk operasional harian; URL Web App akan dipasang setelah deployment selesai.",
         status: "DEV",
+        summary: "Orkestrasi produksi konten digital, riset, persetujuan, dan publikasi berbasis agen AI.",
+        purpose: "Disiapkan sebagai pusat komando tim media digital untuk merencanakan, meninjau, dan mengelola kampanye konten secara otomatis.",
+        usage: [
+          "Modul ini masih dalam tahap pengembangan dan belum dibuka untuk operasional harian.",
+          "URL Web App akan diaktifkan di halaman ini setelah proses deployment selesai.",
+          "Klik Tanya WA Admin untuk menanyakan progres atau kebutuhan uji coba."
+        ],
         url: ""
       }
     ];
 
-    const navList = document.getElementById("navList");
-    const searchInput = document.getElementById("searchInput");
-    const activeTitle = document.getElementById("activeTitle");
-    const activeMeta = document.getElementById("activeMeta");
-    const activeBadge = document.getElementById("activeBadge");
-    const activePurpose = document.getElementById("activePurpose");
-    const activeUsage = document.getElementById("activeUsage");
-    const reloadBtn = document.getElementById("reloadBtn");
-    const openNewTab = document.getElementById("openNewTab");
-    const dashFrame = document.getElementById("dashFrame");
-    const statusCard = document.getElementById("statusCard");
-    const statusTitle = document.getElementById("statusTitle");
-    const statusText = document.getElementById("statusText");
+    const topNavLinks = document.getElementById("topNavLinks");
+    const overviewStrip = document.getElementById("overviewStrip");
+    const dashboardSheets = document.getElementById("dashboardSheets");
 
     const waModal = document.getElementById("waModal");
     const waDashName = document.getElementById("waDashName");
     const waSender = document.getElementById("waSender");
     const waMessage = document.getElementById("waMessage");
+    let currentWaDashboard = "Portal HERKUS";
 
-    let activeId = DASHBOARDS[0].id;
+    function renderPortal() {
+      topNavLinks.innerHTML = DASHBOARDS.map(
+        d => `<a href="#dash-${d.id}">${d.name}</a>`
+      ).join("");
 
-    function getCurrentDash() {
-      return DASHBOARDS.find(d => d.id === activeId) || DASHBOARDS[0];
-    }
+      overviewStrip.innerHTML = DASHBOARDS.map(
+        (d, idx) => `
+          <a class="mini-card" href="#dash-${d.id}">
+            <div class="mini-num">0${idx + 1}</div>
+            <div class="mini-name">${d.name}</div>
+          </a>
+        `
+      ).join("");
 
-    function renderNav(filter = "") {
-      const q = filter.trim().toLowerCase();
-      const items = DASHBOARDS.filter(
-        d =>
-          d.name.toLowerCase().includes(q) ||
-          d.meta.toLowerCase().includes(q) ||
-          d.purpose.toLowerCase().includes(q)
-      );
+      dashboardSheets.innerHTML = DASHBOARDS.map(d => {
+        const isLive = d.status === "LIVE" && d.url;
+        const usageItems = d.usage.map(u => `<li>${u}</li>`).join("");
 
-      navList.innerHTML = "";
-      items.forEach(item => {
-        const isDev = item.status !== "LIVE";
-        const btn = document.createElement("button");
-        btn.className = "nav-btn" + (item.id === activeId ? " active" : "");
-        btn.innerHTML = `
-          <div class="nav-top">
-            <span class="nav-step">${item.step}</span>
-            <span class="pill ${isDev ? "pill-dev" : "pill-live"}">${isDev ? "DEV" : "LIVE"}</span>
-          </div>
-          <div class="nav-name">${item.name}</div>
-          <div class="nav-meta">${item.meta}</div>
+        return `
+          <section class="sheet" id="dash-${d.id}">
+            <div class="sheet-head">
+              <div class="sheet-meta-row">
+                <span class="step-badge">${d.step}</span>
+                <span class="status-pill ${isLive ? "pill-live" : "pill-dev"}">
+                  ${isLive ? "LIVE WEB APP" : "DALAM PENGEMBANGAN"}
+                </span>
+              </div>
+              <h2>${d.name}</h2>
+              <p class="sheet-summary">${d.summary}</p>
+            </div>
+
+            <div class="detail-grid">
+              <div class="detail-box">
+                <h4>Peruntukan Dashboard</h4>
+                <p>${d.purpose}</p>
+              </div>
+              <div class="detail-box">
+                <h4>Panduan Penggunaan</h4>
+                <ul>${usageItems}</ul>
+              </div>
+            </div>
+
+            <div class="sheet-actions">
+              ${
+                isLive
+                  ? `
+                    <a class="btn-gold" href="${d.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
+                    <button class="btn-ghost" type="button" onclick="togglePreview('${d.id}', '${d.url}', this)">
+                      Tampilkan Pratinjau Di Sini
+                    </button>
+                  `
+                  : `<span class="btn-gold btn-disabled">Belum Tersedia (Dalam Pengembangan)</span>`
+              }
+              <button class="btn-wa" type="button" onclick="openWaModal('${d.name}')">
+                Tanya WA Admin
+              </button>
+            </div>
+
+            ${
+              isLive
+                ? `
+                  <div class="preview-shell" id="preview-${d.id}">
+                    <div class="preview-bar">
+                      <span>Pratinjau Langsung: <strong>${d.name}</strong></span>
+                      <a href="${d.url}" target="_blank" rel="noopener noreferrer" style="color:var(--gold-soft);text-decoration:none;font-weight:600;">
+                        Jika kosong/terblokir, buka di tab baru ↗
+                      </a>
+                    </div>
+                    <iframe id="frame-${d.id}" title="Pratinjau ${d.name}" loading="lazy"></iframe>
+                  </div>
+                `
+                : ""
+            }
+          </section>
         `;
-        btn.addEventListener("click", () => selectDashboard(item.id));
-        navList.appendChild(btn);
-      });
+      }).join("");
     }
 
-    function selectDashboard(id) {
-      const item = DASHBOARDS.find(d => d.id === id) || DASHBOARDS[0];
-      activeId = item.id;
-      renderNav(searchInput.value);
+    window.togglePreview = function (id, url, btn) {
+      const shell = document.getElementById(`preview-${id}`);
+      const frame = document.getElementById(`frame-${id}`);
+      const isOpen = shell.classList.toggle("open");
 
-      activeTitle.textContent = item.name;
-      activeMeta.textContent = item.meta;
-      activePurpose.textContent = item.purpose;
-      activeUsage.textContent = item.usage;
-
-      if (!item.url || item.status !== "LIVE") {
-        activeBadge.textContent = "DALAM PENGEMBANGAN";
-        activeBadge.className = "pill pill-dev";
-        openNewTab.href = "#";
-        openNewTab.classList.add("disabled");
-        dashFrame.removeAttribute("src");
-        statusTitle.textContent = `${item.name} — Dalam Pengembangan`;
-        statusText.textContent = "Modul ini belum memiliki URL Web App aktif. Silakan hubungi admin jika ingin memantau jadwal rilis.";
-        statusCard.classList.add("show");
-        return;
+      if (isOpen) {
+        if (!frame.getAttribute("src")) {
+          frame.setAttribute("src", url);
+        }
+        btn.textContent = "Sembunyikan Pratinjau";
+      } else {
+        btn.textContent = "Tampilkan Pratinjau Di Sini";
       }
+    };
 
-      activeBadge.textContent = "LIVE WEB APP";
-      activeBadge.className = "pill pill-live";
-      openNewTab.href = item.url;
-      openNewTab.classList.remove("disabled");
-      statusCard.classList.remove("show");
-      dashFrame.src = item.url;
-    }
-
-    function openWaModal() {
-      const dash = getCurrentDash();
-      waDashName.textContent = dash.name;
+    window.openWaModal = function (dashName) {
+      currentWaDashboard = dashName;
+      waDashName.textContent = dashName;
       waModal.classList.add("open");
       waMessage.focus();
-    }
+    };
 
-    function closeWaModal() {
+    window.closeWaModal = function () {
       waModal.classList.remove("open");
-    }
-
-    document.getElementById("sidebarWaBtn").addEventListener("click", openWaModal);
-    document.getElementById("topWaBtn").addEventListener("click", openWaModal);
-    document.getElementById("statusWaBtn").addEventListener("click", openWaModal);
-    document.getElementById("closeWaModal").addEventListener("click", closeWaModal);
+    };
 
     waModal.addEventListener("click", e => {
       if (e.target === waModal) closeWaModal();
     });
 
     document.getElementById("sendWaBtn").addEventListener("click", () => {
-      const dash = getCurrentDash();
       const sender = waSender.value.trim() || "Tim Operasional";
-      const msg = waMessage.value.trim() || "Mohon bantuan terkait akses/penggunaan dashboard ini.";
-      const text = [
-        `Halo Admin HERKUS PORTAL,`,
-        `Dashboard: *${dash.name}*`,
-        `Pengirim: ${sender}`,
-        `Pesan: ${msg}`
-      ].join("\n");
+      const extra = waMessage.value.trim();
+      const messageLines = [
+        "Halo Admin HERKUS PORTAL,",
+        `saya butuh penjelasan dashboard *${currentWaDashboard}*.`,
+        `Pengirim: ${sender}`
+      ];
+      if (extra) messageLines.push(`Catatan: ${extra}`);
 
-      const waUrl = `https://wa.me/${WA_ADMIN_NUMBER}?text=${encodeURIComponent(text)}`;
+      const waUrl = `https://wa.me/${WA_ADMIN_NUMBER}?text=${encodeURIComponent(messageLines.join("\n"))}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
       closeWaModal();
     });
 
-    reloadBtn.addEventListener("click", () => {
-      const dash = getCurrentDash();
-      if (dash.url && dash.status === "LIVE") {
-        dashFrame.src = dash.url;
-      }
-    });
-
-    searchInput.addEventListener("input", () => renderNav(searchInput.value));
-    selectDashboard(activeId);
+    renderPortal();
   </script>
 </body>
 </html>
