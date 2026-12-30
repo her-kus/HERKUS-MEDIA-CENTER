@@ -34,31 +34,13 @@
       min-height: 100vh;
     }
 
-    /* Scroll Progress Bar */
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      z-index: 70;
-      background: rgba(230, 234, 240, 0.06);
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--yellow-300), var(--yellow-100));
-      transition: width 0.12s linear;
-    }
-
     /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
       backdrop-filter: blur(16px);
-      background: rgba(5, 12, 24, 0.86);
+      background: rgba(5, 12, 24, 0.84);
       border-bottom: 1px solid var(--line);
     }
 
@@ -119,31 +101,43 @@
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Clean Hero (informasi teks di atas gambar dihilangkan) */
+    /* Hero */
     .hero {
       text-align: center;
-      padding: 64px 12px 42px;
+      padding: 72px 12px 44px;
       max-width: 880px;
       margin: 0 auto;
     }
 
-    .logo-stage {
+    .hero-badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 14px;
-      border-radius: 32px;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
       border: 1px solid var(--line-gold);
-      background: radial-gradient(circle at 30% 25%, rgba(247, 223, 138, 0.16), rgba(8, 20, 39, 0.72));
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      margin-bottom: 24px;
+      background: rgba(247, 223, 138, 0.09);
+      color: var(--yellow-300);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
 
-    .logo-stage:hover {
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 28px 64px rgba(247, 223, 138, 0.16);
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--yellow-300); }
+
+    .hero p {
+      color: var(--grey-300);
+      font-size: 16px;
+      max-width: 720px;
+      margin: 0 auto 26px;
     }
 
     .cta-row {
@@ -163,7 +157,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .btn-gold, .btn-outline, .btn-wa { padding: 12px 19px; font-size: 13px; }
@@ -190,12 +184,12 @@
 
     .disabled { opacity: 0.45; pointer-events: none; }
 
-    /* Trust Strip */
+    /* Trust Strip (inspired by enterprise governance sections) */
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 34px;
+      margin-bottom: 44px;
     }
 
     .trust-card {
@@ -203,10 +197,8 @@
       border-radius: 16px;
       background: rgba(15, 35, 66, 0.62);
       border: 1px solid var(--line);
-      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
-    .trust-card:hover { transform: translateY(-2px); border-color: var(--line-gold); }
     .trust-k { font-size: 11px; color: var(--yellow-300); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
     .trust-v { font-size: 14px; font-weight: 700; margin-top: 4px; }
     .trust-d { font-size: 12px; color: var(--grey-300); margin-top: 4px; }
@@ -218,31 +210,7 @@
       background: linear-gradient(160deg, rgba(22, 50, 93, 0.72), rgba(8, 20, 39, 0.94));
       border: 1px solid var(--line-gold);
       margin-bottom: 34px;
-      scroll-margin-top: 86px;
     }
-
-    .switcher-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .quick-search {
-      flex: 1;
-      min-width: 220px;
-      max-width: 360px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--navy-950);
-      color: var(--grey-100);
-      font-size: 12px;
-    }
-
-    .quick-search:focus { outline: none; border-color: var(--yellow-300); }
 
     .tabs {
       display: grid;
@@ -259,10 +227,7 @@
       color: var(--grey-300);
       text-align: left;
       cursor: pointer;
-      transition: 0.18s ease;
     }
-
-    .tab:hover { border-color: var(--line-gold); }
 
     .tab.active {
       border-color: var(--yellow-300);
@@ -338,20 +303,16 @@
     }
 
     .preview.open { display: block; }
-    .preview.expanded iframe { height: 840px; }
-
     .preview-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
       padding: 10px 16px;
       background: var(--navy-950);
       font-size: 12px;
       color: var(--grey-300);
     }
-    .preview iframe { width: 100%; height: 590px; border: 0; background: #fff; display: block; transition: height 0.25s ease; }
+    .preview iframe { width: 100%; height: 590px; border: 0; background: #fff; display: block; }
 
     /* 4-Step Delivery Strip */
     .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
@@ -397,27 +358,6 @@
     details.qa-item summary { cursor: pointer; font-weight: 700; font-size: 14px; list-style: none; }
     details.qa-item p { margin-top: 10px; font-size: 13px; color: var(--grey-300); }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 80;
-      padding: 11px 16px;
-      border-radius: 12px;
-      background: var(--navy-800);
-      border: 1px solid var(--yellow-300);
-      color: var(--yellow-100);
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: 0.2s ease;
-    }
-
-    .toast.show { opacity: 1; transform: translateY(0); }
-
     footer { text-align: center; padding: 34px 16px 56px; font-size: 13px; color: var(--grey-300); }
 
     @media (max-width: 920px) {
@@ -430,8 +370,6 @@
   </style>
 </head>
 <body>
-  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
-
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#top">
@@ -465,17 +403,11 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div class="logo-stage" id="heroLogoStage" title="Klik untuk ganti modul aktif di Suite">
-        <svg id="heroLogoSvg" width="128" height="128" viewBox="0 0 96 96" fill="none" aria-label="Logo HKMediacenter">
-          <rect x="4" y="4" width="88" height="88" rx="24" fill="#0F2342" stroke="#E6EAF0" stroke-width="2.5"/>
-          <rect x="12" y="12" width="72" height="72" rx="18" stroke="#F7DF8A" stroke-width="1.8" stroke-dasharray="6 4"/>
-          <path d="M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z" fill="#E6EAF0"/>
-          <path d="M58 29H66V45L77 29H86L73 47L87 67H77L66 51V67H58V29Z" fill="#E6EAF0"/>
-          <polygon points="48,14 53,22 43,22" fill="#F7DF8A"/>
-          <rect x="42" y="75" width="12" height="3.5" rx="1.75" fill="#F7DF8A"/>
-        </svg>
-      </div>
-
+      <div class="hero-badge">✦ HKMediacenter • Unified Operations Suite</div>
+      <h1><span>Anda adalah yang anda pikirkan</span> dan kami parner terbaikmu</h1>
+      <p id="heroDesc">
+        Arsitektur portal terpusat untuk jaringan FTTH, kontrol CS, kasir loket, skema bagi hasil, dan pengembangan aplikasi custom dengan eskalasi langsung ke WhatsApp Admin.
+      </p>
       <div class="cta-row">
         <a class="btn-gold" href="#spotlight">Buka Suite Interaktif ↓</a>
         <a class="btn-outline" href="#request-custom">Request Aplikasi Custom</a>
@@ -509,10 +441,6 @@
     </section>
 
     <section class="switcher-box" id="spotlight">
-      <div class="switcher-toolbar">
-        <div class="eyebrow">Interactive Module Switcher</div>
-        <input class="quick-search" id="quickSearch" type="search" placeholder="Filter modul (FTTH, CS, POS, Bagi Hasil, Media)..." />
-      </div>
       <div class="tabs" id="moduleTabs"></div>
       <div class="spotlight" id="spotlightPanel"></div>
     </section>
@@ -523,7 +451,7 @@
       <div class="head">
         <div class="eyebrow">4-Step Delivery Model</div>
         <h2>Request Aplikasi Custom</h2>
-        <p id="customDesc">Alur pendampingan dari pemetaan kebutuhan hingga integrasi, langsung terhubung ke WA Admin <strong>08999695000</strong>.</p>
+        <p>Alur pendampingan dari pemetaan kebutuhan hingga integrasi, langsung terhubung ke WA Admin <strong>08999695000</strong>.</p>
       </div>
 
       <div class="steps">
@@ -598,8 +526,6 @@
     </footer>
   </main>
 
-  <div class="toast" id="toast"></div>
-
   <script>
     const WA = "628999695000";
     let lang = "ID";
@@ -634,4 +560,194 @@
         purpose: "Mendukung operasional loket kasir agar transaksi tercatat rapi dan mudah direkonsiliasi.",
         usage: ["Disarankan buka di tab baru saat transaksi padat.", "Verifikasi nominal sebelum menyimpan."],
         url: "https://script.google.com/macros/s/AKfycbyn3HZiJIHsV7E3Zy8XhZPTL2noUmr-bt3-LXmjcUIGUfOFShFdk4YRrnKcvAAmOwFI/exec"
-      
+      },
+      {
+        id: "ftth-bagi-hasil",
+        code: "04 • FINANCE",
+        name: "FTTH BAGI HASIL",
+        status: "LIVE",
+        summary: "Perhitungan skema bagi hasil FTTH, data master user, dan log aktivitas.",
+        purpose: "Menyediakan transparansi rekap bagi hasil, otorisasi pengguna, dan jejak audit.",
+        usage: ["Gunakan saat tutup buku atau audit internal.", "Buka di tab baru untuk tampilan tabel penuh."],
+        url: "https://script.google.com/macros/s/AKfycbxTvwozu1um3vK-EQZAOmvstNjYnesnKyWR7qIdTFPrY1DQB2JQp0fhC_KCK3Ev79nYEg/exec"
+      },
+      {
+        id: "rhe-media-center",
+        code: "05 • MEDIA",
+        name: "RHE MEDIA CENTER",
+        status: "DEV",
+        summary: "Orkestrasi riset, produksi konten, persetujuan, dan publikasi digital.",
+        purpose: "Disiapkan untuk otomasi alur kerja kreatif dan distribusi media.",
+        usage: ["Sedang dalam pengembangan; belum dibuka untuk harian.", "Gunakan Request Custom untuk kebutuhan khusus."],
+        url: ""
+      }
+    ];
+
+    const ABOUT = {
+      portofolio: [
+        { t: "ISP Operations Control Center", d: "Alur tiket CS, form teknisi, dan dismantle berbasis Google Apps Script." },
+        { t: "FTTH Topology & Reporting", d: "Pemantauan jalur fiber optik dan pelaporan lapangan terpusat." },
+        { t: "POS & Bagi Hasil Suite", d: "Rekap loket kasir, master user, dan log aktivitas operasional." },
+        { t: "Unified Portal Architecture", d: "Konsolidasi multi-aplikasi pada satu domain dengan biaya hosting minimal." }
+      ],
+      sk: [
+        { t: "Hak Akses", d: "Akses tiap Web App mengikuti pengaturan izin akun Google pemilik sistem." },
+        { t: "Akurasi Data", d: "Validitas input transaksi, tiket, dan laporan berada pada unit operasional terkait." },
+        { t: "Pembaruan Modul", d: "Penambahan fitur atau integrasi baru dijadwalkan melalui Request Custom." },
+        { t: "Fallback Sesi", d: "Bila iframe dibatasi browser, gunakan tombol Buka Tab Baru ↗." }
+      ],
+      hukum: [
+        { t: "UU ITE", d: "Kerangka umum pemanfaatan sistem elektronik dan keamanan informasi (verifikasi kepatuhan internal)." },
+        { t: "Pelindungan Data", d: "Prinsip pembatasan akses, kejelasan tujuan, dan keamanan data pengguna." },
+        { t: "SOP Internal", d: "Aturan cabang, otorisasi keuangan, dan audit log berlaku bagi pengguna terdaftar." },
+        { t: "Catatan Legal", d: "Ringkasan bersifat informatif; naskah final ditinjau tim hukum Anda." }
+      ],
+      tanya: [
+        { t: "WA Admin Resmi", d: "08999695000 untuk konsultasi modul, akses, dan proyek custom." },
+        { t: "Format Cepat", d: "Cantumkan nama dashboard, akun Google, dan ringkasan kendala." }
+      ]
+    };
+
+    const QA = [
+      { q: "Mengapa memakai switcher di atas dan lembar detail di bawah?", a: "Switcher mempercepat perpindahan konteks seperti suites modern, sementara lembar detail menjaga dokumentasi peruntukan dan SOP tetap terbaca." },
+      { q: "Bagaimana cara meminta aplikasi custom?", a: "Isi formulir Request Aplikasi Custom; pesan otomatis menyertakan kategori, target waktu, dan kebutuhan ke WA 08999695000." },
+      { q: "Kapan RHE MEDIA CENTER aktif?", a: "Setelah deployment Web App selesai, URL-nya akan dihubungkan ke modul 05 tanpa mengubah struktur portal." }
+    ];
+
+    let activeMod = MODULES[0].id;
+
+    function waLink(text) {
+      return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderSpotlight() {
+      const tabs = document.getElementById("moduleTabs");
+      tabs.innerHTML = MODULES.map(m => `
+        <button class="tab ${m.id === activeMod ? "active" : ""}" type="button" onclick="selectMod('${m.id}')">
+          <small>${m.code}</small>
+          <strong>${m.name}</strong>
+        </button>
+      `).join("");
+
+      const m = MODULES.find(x => x.id === activeMod) || MODULES[0];
+      const live = m.status === "LIVE" && m.url;
+      document.getElementById("spotlightPanel").innerHTML = `
+        <div style="max-width:650px;">
+          <div class="eyebrow">${m.code} • ${live ? "LIVE WEB APP" : "DALAM PENGEMBANGAN"}</div>
+          <h3 style="font-size:21px;margin-top:3px;">${m.name}</h3>
+          <p style="font-size:13px;color:var(--grey-300);margin-top:4px;">${m.summary}</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${live ? `<a class="btn-gold btn-sm" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>` : ""}
+          <a class="btn-outline btn-sm" href="#dash-${m.id}">Detail &amp; SOP ↓</a>
+          <a class="btn-wa btn-sm" href="${waLink(`Halo Admin HKMediacenter (08999695000), saya butuh penjelasan dashboard *${m.name}*.`)}" target="_blank" rel="noopener noreferrer">Tanya WA ↗</a>
+        </div>
+      `;
+    }
+
+    window.selectMod = function (id) {
+      activeMod = id;
+      renderSpotlight();
+    };
+
+    document.getElementById("sheets").innerHTML = MODULES.map(m => {
+      const live = m.status === "LIVE" && m.url;
+      return `
+        <section class="sheet" id="dash-${m.id}">
+          <div class="head">
+            <div class="eyebrow">${m.code}<span class="pill ${live ? "pill-ok" : "pill-dev"}">${live ? "LIVE" : "DEV"}</span></div>
+            <h2>${m.name}</h2>
+            <p>${m.summary}</p>
+          </div>
+          <div class="grid-2">
+            <div class="box"><h4>Peruntukan</h4><p>${m.purpose}</p></div>
+            <div class="box"><h4>Penggunaan</h4><ul>${m.usage.map(u => `<li>${u}</li>`).join("")}</ul></div>
+          </div>
+          <div class="actions">
+            ${
+              live
+                ? `
+                  <a class="btn-gold" href="${m.url}" target="_blank" rel="noopener noreferrer">Buka Tab Baru ↗</a>
+                  <button class="btn-outline" type="button" onclick="toggleFrame('${m.id}', '${m.url}', this)">Pratinjau Di Sini</button>
+                  <button class="btn-outline" type="button" onclick="copyUrl('${m.url}', this)">Salin URL</button>
+                `
+                : `<span class="btn-gold disabled">Dalam Pengembangan</span>`
+            }
+            <a class="btn-wa" href="${waLink(`Halo Admin HKMediacenter (08999695000), saya butuh penjelasan dashboard *${m.name}*.`)}" target="_blank" rel="noopener noreferrer">Tanya WA Admin ↗</a>
+          </div>
+          ${
+            live
+              ? `
+                <div class="preview" id="prev-${m.id}">
+                  <div class="preview-bar">
+                    <span>Pratinjau: <strong>${m.name}</strong></span>
+                    <a href="${m.url}" target="_blank" rel="noopener noreferrer" style="color:var(--yellow-300);text-decoration:none;font-weight:700;">Buka Tab Baru ↗</a>
+                  </div>
+                  <iframe id="ifr-${m.id}" title="Frame ${m.name}" loading="lazy"></iframe>
+                </div>
+              `
+              : ""
+          }
+        </section>
+      `;
+    }).join("");
+
+    window.toggleFrame = function (id, url, btn) {
+      const box = document.getElementById(`prev-${id}`);
+      const ifr = document.getElementById(`ifr-${id}`);
+      const open = box.classList.toggle("open");
+      if (open && !ifr.getAttribute("src")) ifr.setAttribute("src", url);
+      btn.textContent = open ? "Sembunyikan Pratinjau" : "Pratinjau Di Sini";
+    };
+
+    window.copyUrl = function (url, btn) {
+      navigator.clipboard?.writeText(url);
+      const prev = btn.textContent;
+      btn.textContent = "Tersalin";
+      setTimeout(() => (btn.textContent = prev), 1400);
+    };
+
+    function renderAbout(k) {
+      document.getElementById("aboutGrid").innerHTML = (ABOUT[k] || ABOUT.portofolio)
+        .map(x => `<div class="box"><h4>${x.t}</h4><p>${x.d}</p></div>`)
+        .join("");
+    }
+
+    document.querySelectorAll(".about-tab").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".about-tab").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        renderAbout(b.dataset.k);
+      });
+    });
+    renderAbout("portofolio");
+
+    document.getElementById("qaBox").innerHTML = QA.map(
+      x => `<details class="qa-item"><summary>${x.q}</summary><p>${x.a}</p></details>`
+    ).join("");
+
+    document.getElementById("customForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const msg = [
+        "*REQUEST APLIKASI CUSTOM — HKMediacenter*",
+        `Nama/Divisi: ${document.getElementById("cName").value.trim()}`,
+        `Jenis: ${document.getElementById("cType").value}`,
+        `Target: ${document.getElementById("cTime").value}`,
+        `Pengguna: ${document.getElementById("cScope").value.trim() || "-"}`,
+        `Kebutuhan: ${document.getElementById("cDesc").value.trim()}`
+      ].join("\n");
+      window.open(waLink(msg), "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ID" ? "EN" : "ID";
+      document.getElementById("heroDesc").textContent =
+        lang === "ID"
+          ? "Arsitektur portal terpusat untuk jaringan FTTH, kontrol CS, kasir loket, skema bagi hasil, dan pengembangan aplikasi custom dengan eskalasi langsung ke WhatsApp Admin."
+          : "Unified portal architecture for FTTH networks, CS operations, POS counters, revenue sharing, and custom apps with direct WhatsApp Admin escalation.";
+    });
+
+    renderSpotlight();
+  </script>
+</body>
+</html>
