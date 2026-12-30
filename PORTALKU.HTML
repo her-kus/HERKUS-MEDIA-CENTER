@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herkus Dashboard Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { display: flex; height: 100vh; overflow: hidden; background: #f4f6f9; }
+    .sidebar {
+      width: 240px; background: #0f172a; color: #f8fafc;
+      display: flex; flex-direction: column; padding: 20px 12px;
+    }
+    .brand { font-size: 18px; font-weight: 700; padding: 0 12px 20px; border-bottom: 1px solid #1e293b; margin-bottom: 16px; }
+    .nav-btn {
+      background: transparent; border: none; color: #cbd5e1; text-align: left;
+      padding: 12px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-bottom: 4px;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #2563eb; color: #fff; }
+    .main { flex: 1; display: flex; flex-direction: column; }
+    .topbar {
+      height: 52px; background: #fff; border-bottom: 1px solid #e2e8f0;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-weight: 600;
+    }
+    iframe { flex: 1; width: 100%; border: none; background: #fff; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">HERKUS PORTAL</div>
+    <button class="nav-btn active" onclick="openDash('Overview', 'https://example.com', this)">Overview</button>
+    <button class="nav-btn" onclick="openDash('Sales & Billing', 'https://example.com', this)">Sales & Billing</button>
+    <button class="nav-btn" onclick="openDash('Monitoring Teknisi', 'https://example.com', this)">Monitoring Teknisi</button>
+    <button class="nav-btn" onclick="openDash('Recovery & Isolir', 'https://example.com', this)">Recovery & Isolir</button>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <span id="page-title">Overview</span>
+      <a id="ext-link" href="https://example.com" target="_blank" style="font-size:13px; color:#2563eb; text-decoration:none;">Buka tab baru ↗</a>
+    </div>
+    <iframe id="dash-frame" src="https://example.com"></iframe>
+  </main>
+
+  <script>
+    function openDash(title, url, el) {
+      document.getElementById('page-title').textContent = title;
+      document.getElementById('dash-frame').src = url;
+      document.getElementById('ext-link').href = url;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
