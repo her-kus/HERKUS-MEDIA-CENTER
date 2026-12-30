@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HKMediacenter — Menyiapkan Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='4' y='4' width='88' height='88' rx='22' fill='%230F2342' stroke='%23E6EAF0' stroke-width='4'/%3E%3Cpath d='M23 29H31V44H44V29H52V67H44V51H31V67H23V29Z' fill='%23E6EAF0'/%3E%3Cpath d='M58 29H66V45L77 29H86L73 47L87 67H77L66 51V67H58V29Z' fill='%23E6EAF0'/%3E%3Cpolygon points='48,14 53,22 43,22' fill='%23F7DF8A'/%3E%3C/svg%3E" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(160deg, #0f2342, #050c18);
+      color: #e6eaf0;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      padding: 30px 26px;
+      border-radius: 22px;
+      border: 1px solid rgba(247, 223, 138, 0.42);
+      background: rgba(8, 20, 39, 0.92);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .tag { font-size: 11px; letter-spacing: 0.18em; color: #f7df8a; font-weight: 800; }
+    h1 { font-size: 21px; margin: 10px 0 6px; }
+    p { font-size: 13px; color: #b8c2d1; margin: 0 0 14px; }
+    .note { font-size: 12px; color: #f7df8a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">HKMEDIACENTER</div>
+    <h1 id="statusTitle">Menyiapkan Dashboard...</h1>
+    <p>anda adalah yang anda fikirkan dan kami adalah partner terbaik</p>
+    <div class="note" id="statusSub">Mohon tunggu sebentar.</div>
+  </div>
+  <script>
+    const ROUTES = {
+      "ftth": "https://script.google.com/macros/s/AKfycbx1CDJFxH-U_rhcQgPkZPUJVa0t9IYCDwgpL-TE07XGNTTyiHBGTOgWWEdgFIt5MbRHSg/exec",
+      "cs-monitoring": "https://script.google.com/macros/s/AKfycbxOJTWWEh97WANoj1rolowxGj9ly_fQO9IA853IXjxXIdZKfumQYbqPuvJ6b0Bfye-lvg/exec",
+      "pos-yuk-reni": "https://script.google.com/macros/s/AKfycbyn3HZiJIHsV7E3Zy8XhZPTL2noUmr-bt3-LXmjcUIGUfOFShFdk4YRrnKcvAAmOwFI/exec",
+      "ftth-bagi-hasil": "https://script.google.com/macros/s/AKfycbxTvwozu1um3vK-EQZAOmvstNjYnesnKyWR7qIdTFPrY1DQB2JQp0fhC_KCK3Ev79nYEg/exec"
+    };
+
+    const key = (new URLSearchParams(location.search).get("m") || "").toLowerCase();
+    const target = ROUTES[key];
+    const titleEl = document.getElementById("statusTitle");
+    const subEl = document.getElementById("statusSub");
+
+    if (target) {
+      titleEl.textContent = "Membuka " + key.replace(/-/g, " ").toUpperCase() + "...";
+      subEl.textContent = "Jika tidak terbuka otomatis, hubungi WA Admin 08999695000.";
+      setTimeout(() => location.replace(target), 450);
+    } else {
+      titleEl.textContent = "Modul belum tersedia";
+      subEl.textContent = "Kembali ke beranda HKMediacenter atau hubungi WA Admin 08999695000.";
+    }
+  </script>
+</body>
+</html>
